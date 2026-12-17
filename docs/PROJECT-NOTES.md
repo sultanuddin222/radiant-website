@@ -70,7 +70,7 @@ Paths below are relative to the repository root. In the original project they li
 - WordPress media URLs: `https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/<original-filename>` or `.../2026/12/...`. The user uploads stock with original filenames, so filenames must come from the user's zips.
 - **Always link `.jpg` in lower case** (WP lowercases `.JPG`).
 - Pending upload: `uploads/2026/12/jci-patient-tracer.jpg` (JCI explorer tab 05; client wants patient bedside + nurses + physician + surveyor). Email icons `radiant-icon-*.png` must be in `uploads/2026/12/`.
-- The cloud sandbox could not reach dev2.radconsultgrp.com; local copies of images are inside the upload zips (`uploads/`) and `homepage-v3/Homepage-html-v3.zip`.
+- The cloud sandbox could not reach dev2.radconsultgrp.com; local copies of images are inside `uploads/image-zips/` and `uploads/client-photos/` and `homepage-v3/Homepage-html-v3.zip`.
 
 ## 7. File locations
 - **Current homepage HTML source:** `elementor-alt/radiant-homepage-interactive-v11.html` (the 6 Dec About intro patch is applied only to the snippet `radiant-home.php`, not to this HTML). Older homepage versions were not exported.
@@ -80,7 +80,7 @@ Paths below are relative to the repository root. In the original project they li
 - Email templates: `email-templates/` (3 designs, signature files, icons, HOW-TO-USE.md).
 - SEO: `seo/radiant-yoast-seo-meta.xlsx/.csv` (24 pages; title ≤60, description 120–156, one keyphrase per page, slugs unchanged). Update if page copy changes.
 - Earlier explorations: `elementor/`, `homepage-v2/`, `homepage-v3/` (superseded).
-- `uploads/`: files the user uploaded to the project (client decks, photos, image zips), named by upload id with an extension added.
+- `uploads/`: files the user uploaded to the project, renamed by content and sorted into folders (client photos, client write-up decks, stock image zips, badges, logo, screenshots). [uploads/INDEX.md](../uploads/INDEX.md) lists each file with its original upload id.
 
 ## 8. Open items
 - Service, industry and much page copy is still placeholder pending client input (copy from the client write-up decks is applied to CQI, Commissioning road map, Aesthetic roadmap, Occupational Health programs).

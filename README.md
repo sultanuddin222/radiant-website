@@ -19,7 +19,7 @@ Design and build files for the Radiant Healthcare Consultancy Group website (Wor
 | `email-templates/` | 3 business email designs, email signature files, icons, how-to. |
 | `seo/` | Yoast SEO keyphrase/title/description sheet for 24 pages. |
 | `elementor/`, `homepage-v2/`, `homepage-v3/` | Earlier homepage designs (superseded). `homepage-v3` zip holds local copies of stock photos. |
-| `uploads/` | Original files uploaded by the client/user (decks, photos, image zips). |
+| `uploads/` | Files uploaded by the client/user, sorted into `client-photos/`, `client-decks/`, `image-zips/`, `badges/`, `brand/`, `photos/`, `design-files/` and `screenshots/`. See [uploads/INDEX.md](uploads/INDEX.md). |
 | `docs/` | Project brief and notes. |
 
 ## How pages are delivered
