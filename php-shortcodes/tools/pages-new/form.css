@@ -1,0 +1,4 @@
+.rhx .cf-st{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:#EAF3F4;color:#1B6169;font-size:14.5px;line-height:1.5;font-weight:600}
+.rhx .cf-st.ok{background:#E7F5EC;color:#1E6B3A}
+.rhx .cf-st.err{background:#FDECEC;color:#9B1C1C}
+.rhx form.sending [type=submit]{opacity:.7;cursor:progress}

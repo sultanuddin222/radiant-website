@@ -1,0 +1,295 @@
+    /* ---------- 14-phase road map (Hospital Commissioning) ---------- */
+    .rhx .sp-rm {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(28px, 4vw, 56px);
+        align-items: start
+    }
+
+    .rhx .sp-rml {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        counter-reset: rm
+    }
+
+    .rhx button.sp-rmt {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 10px 14px 10px 10px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, .04);
+        border: 1px solid rgba(255, 255, 255, .12);
+        color: #E2EAF1;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3;
+        text-align: left;
+        transition: background .3s, border-color .3s, transform .3s
+    }
+
+    .rhx button.sp-rmt .n {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(111, 195, 204, .14);
+        color: var(--tlt);
+        font-size: 12.5px;
+        font-weight: 800;
+        transition: background .3s, color .3s
+    }
+
+    .rhx button.sp-rmt:hover {
+        border-color: rgba(111, 195, 204, .6);
+        transform: translateY(-2px)
+    }
+
+    .rhx button.sp-rmt.on {
+        background: var(--tl);
+        border-color: var(--tl);
+        color: #fff
+    }
+
+    .rhx button.sp-rmt.on .n {
+        background: #fff;
+        color: var(--tl)
+    }
+
+    .rhx button.sp-rmt.dn:not(.on) .n {
+        background: rgba(111, 195, 204, .32);
+        color: #fff
+    }
+
+    .rhx .sp-rmd {
+        position: sticky;
+        top: calc(var(--hh, 70px) + 80px);
+        background: rgba(255, 255, 255, .04);
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 28px;
+        padding: clamp(26px, 3vw, 40px);
+        display: flex;
+        flex-direction: column
+    }
+
+    .rhx .sp-rmp {
+        display: none
+    }
+
+    .rhx .sp-rmp.on {
+        display: block;
+        animation: spIn .5s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .rhx .sp-rmh {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px
+    }
+
+    .rhx .sp-rmh .code {
+        font-size: clamp(54px, 6vw, 84px);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -.03em;
+        color: transparent;
+        -webkit-text-stroke: 1.5px var(--tlt)
+    }
+
+    .rhx .sp-rmh .pi {
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        background: rgba(111, 195, 204, .12);
+        color: var(--tlt)
+    }
+
+    .rhx .sp-rmh .pi .ico {
+        width: 28px;
+        height: 28px
+    }
+
+    .rhx .sp-rmp .k {
+        display: block;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--tlt);
+        margin-bottom: 8px
+    }
+
+    .rhx .sp-rmp .h3 {
+        color: #fff;
+        font-size: 24px
+    }
+
+    .rhx .sp-rmp h4 {
+        margin: 18px 0 10px;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #8FA3B7
+    }
+
+    .rhx .sp-rmp ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 9px
+    }
+
+    .rhx .sp-rmp li {
+        display: flex;
+        gap: 10px;
+        font-size: 15px;
+        line-height: 1.55;
+        color: #D5DFE8
+    }
+
+    .rhx .sp-rmp li .ico {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        margin-top: 3px;
+        color: var(--tlt);
+        stroke-width: 2.4
+    }
+
+    .rhx .sp-rmo {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-top: 22px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(111, 195, 204, .1);
+        border: 1px solid rgba(111, 195, 204, .28);
+        color: #fff;
+        font-weight: 700;
+        font-size: 15.5px;
+        line-height: 1.4
+    }
+
+    .rhx .sp-rmo b {
+        display: block;
+        font-size: 11.5px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--tlt);
+        margin-bottom: 3px
+    }
+
+    .rhx .sp-rmo .fi {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--tl);
+        color: #fff
+    }
+
+    .rhx .sp-rmo .fi .ico {
+        width: 22px;
+        height: 22px
+    }
+
+    .rhx .sp-rmf {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, .1)
+    }
+
+    .rhx .sp-rmb {
+        flex: 1;
+        height: 4px;
+        border-radius: 4px;
+        background: rgba(255, 255, 255, .12);
+        overflow: hidden
+    }
+
+    .rhx .sp-rmb i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        background: var(--tlt);
+        transform-origin: left;
+        transform: scaleX(var(--rp, .0714));
+        transition: transform .5s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .rhx button.sp-rmv {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, .2);
+        color: #fff;
+        transition: background .3s, border-color .3s
+    }
+
+    .rhx button.sp-rmv:hover {
+        background: var(--tl);
+        border-color: var(--tl)
+    }
+
+    .rhx button.sp-rmv .ico {
+        width: 18px;
+        height: 18px
+    }
+
+    .rhx .sp-rmn {
+        margin: 28px 0 0;
+        font-size: 13px;
+        font-style: italic;
+        color: #8FA3B7;
+        text-align: center
+    }
+
+    @media (max-width:960px) {
+        .rhx .sp-rm {
+            grid-template-columns: 1fr
+        }
+
+        .rhx .sp-rml {
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+            margin: 0 -20px;
+            padding: 2px 20px 6px
+        }
+
+        .rhx .sp-rml::-webkit-scrollbar {
+            display: none
+        }
+
+        .rhx button.sp-rmt {
+            flex: none;
+            width: auto;
+            white-space: nowrap
+        }
+
+        .rhx .sp-rmd {
+            position: relative;
+            top: 0
+        }
+
+        .rhx .sp-rmh .code {
+            font-size: 54px
+        }
+    }

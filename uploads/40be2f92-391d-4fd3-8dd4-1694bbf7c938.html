@@ -1,0 +1,4416 @@
+<!-- Radiant Healthcare homepage (alternate interactive layout) v2, 30 Nov 2026: paste into one Elementor HTML widget.
+     New images to upload to the media library: svc-accreditation-2.jpg (conference table), jci-badge.webp, aaalog.png, ISO-badge.png, Gold-CAP-Accredited-Seal-Emblem.png, Magnet-badge.png. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+    /* ---------- scope + theme resets (Hello Elementor) ---------- */
+    
+    .rhx,
+    .rhx *,
+    .rhx *:before,
+    .rhx *:after {
+        box-sizing: border-box
+    }
+    
+    .rhx {
+        --nv: #142B4A;
+        --dk: #0B1D33;
+        --tl: #247C87;
+        --td: #1B6169;
+        --tlt: #6FC3CC;
+        --gr: #F4F6F8;
+        --tx: #374151;
+        --ln: #E3E8ED;
+        font-family: Manrope, Inter, "DM Sans", sans-serif;
+        color: var(--tx);
+        line-height: 1.65;
+        font-size: 16px;
+        background: #fff;
+        max-width: 1600px;
+        margin: 0 auto;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased
+    }
+    
+    .rhx h1,
+    .rhx h2,
+    .rhx h3,
+    .rhx h4,
+    .rhx p,
+    .rhx ul,
+    .rhx li,
+    .rhx figure {
+        margin: 0;
+        padding: 0;
+        font-family: inherit
+    }
+    
+    .rhx ul {
+        list-style: none
+    }
+    
+    .rhx a,
+    .rhx a:hover,
+    .rhx a:focus,
+    .rhx a:visited {
+        color: inherit;
+        text-decoration: none
+    }
+    
+    .rhx img {
+        display: block;
+        max-width: 100%;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none
+    }
+    
+    .rhx button,
+    .rhx button:hover,
+    .rhx button:focus,
+    .rhx [type=button],
+    .rhx [type=submit] {
+        background: none;
+        border: 0;
+        color: inherit;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+        font: inherit;
+        white-space: normal;
+        text-transform: none;
+        letter-spacing: inherit;
+        cursor: pointer;
+        line-height: inherit;
+        box-shadow: none;
+        text-align: inherit
+    }
+    
+    .rhx button:focus-visible,
+    .rhx a:focus-visible {
+        outline: 2px solid var(--tl);
+        outline-offset: 3px
+    }
+    
+    .rhx svg {
+        display: block;
+        flex: none
+    }
+    
+    .rhx .ico {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round
+    }
+    
+    .rhx .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 clamp(20px, 4vw, 48px)
+    }
+    
+    .rhx .sec {
+        padding: clamp(72px, 9vw, 120px) 0;
+        position: relative
+    }
+    
+    .rhx .eye {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--tl);
+        margin-bottom: 18px
+    }
+    
+    .rhx .eye:before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 2px
+    }
+    
+    .rhx .eye.lt {
+        color: var(--tlt)
+    }
+    
+    .rhx .h2 {
+        font-size: clamp(30px, 3.8vw, 48px);
+        line-height: 1.1;
+        font-weight: 800;
+        color: var(--nv);
+        letter-spacing: -.025em;
+        margin: 0 0 18px
+    }
+    
+    .rhx .h2 em {
+        font-style: normal;
+        color: var(--tl)
+    }
+    
+    .rhx .on-dk .h2 {
+        color: #fff
+    }
+    
+    .rhx .on-dk .h2 em {
+        color: var(--tlt)
+    }
+    
+    .rhx .h3 {
+        font-size: 21px;
+        line-height: 1.3;
+        font-weight: 800;
+        color: var(--nv);
+        margin: 0 0 10px;
+        letter-spacing: -.01em
+    }
+    
+    .rhx .lead {
+        font-size: 17px;
+        line-height: 1.7;
+        max-width: 640px
+    }
+    /* buttons */
+    
+    .rhx .btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 30px;
+        border-radius: 999px;
+        background: var(--tl);
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+        line-height: 1.2;
+        overflow: hidden;
+        isolation: isolate;
+        transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s
+    }
+    
+    .rhx .btn:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--td);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform .45s cubic-bezier(.7, 0, .2, 1);
+        z-index: -1
+    }
+    
+    .rhx .btn:hover {
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px -12px rgba(36, 124, 135, .6)
+    }
+    
+    .rhx .btn:hover:before {
+        transform: scaleX(1);
+        transform-origin: left
+    }
+    
+    .rhx .btn .ico {
+        width: 18px;
+        height: 18px;
+        transition: transform .35s
+    }
+    
+    .rhx .btn:hover .ico {
+        transform: translateX(4px)
+    }
+    
+    .rhx .btn.gh {
+        background: transparent;
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45)
+    }
+    
+    .rhx .btn.gh:before {
+        background: #fff
+    }
+    
+    .rhx .btn.gh:hover {
+        color: var(--nv);
+        box-shadow: inset 0 0 0 1.5px #fff
+    }
+    
+    .rhx .btn.ol {
+        background: transparent;
+        color: var(--nv);
+        box-shadow: inset 0 0 0 1.5px #C9D5DD
+    }
+    
+    .rhx .btn.ol:before {
+        background: var(--nv)
+    }
+    
+    .rhx .btn.ol:hover {
+        color: #fff;
+        box-shadow: inset 0 0 0 1.5px var(--nv)
+    }
+    
+    .rhx .lnk {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--tl)
+    }
+    
+    .rhx .lnk .ico {
+        width: 17px;
+        height: 17px;
+        transition: transform .3s
+    }
+    
+    .rhx .lnk:hover {
+        color: var(--td)
+    }
+    
+    .rhx .lnk:hover .ico {
+        transform: translateX(5px)
+    }
+    /* ---------- reveal system (only when JS runs) ---------- */
+    
+    .rhx.js [data-r] {
+        opacity: 0;
+        transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1), clip-path 1.1s cubic-bezier(.7, 0, .2, 1);
+        transition-delay: var(--d, 0s)
+    }
+    
+    .rhx.js [data-r=up] {
+        transform: translateY(36px)
+    }
+    
+    .rhx.js [data-r=left] {
+        transform: translateX(-40px)
+    }
+    
+    .rhx.js [data-r=right] {
+        transform: translateX(40px)
+    }
+    
+    .rhx.js [data-r=zoom] {
+        transform: scale(.94)
+    }
+    
+    .rhx.js [data-r=mask] {
+        opacity: 1;
+        clip-path: inset(0 100% 0 0 round 24px)
+    }
+    
+    .rhx.js [data-r=maskup] {
+        opacity: 1;
+        clip-path: inset(100% 0 0 0 round 24px)
+    }
+    
+    .rhx.js [data-r].in {
+        opacity: 1;
+        transform: none
+    }
+    
+    .rhx.js [data-r^=mask].in {
+        clip-path: inset(0 0 0 0 round 24px)
+    }
+    /* ---------- header ---------- */
+    
+    .rhx .hx {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: #fff;
+        transition: box-shadow .3s
+    }
+    
+    .rhx .hx.sc {
+        box-shadow: 0 10px 30px -18px rgba(11, 29, 51, .35)
+    }
+    
+    .rhx .util {
+        background: var(--dk);
+        color: #B9C6D3;
+        font-size: 13px;
+        overflow: hidden;
+        max-height: 44px;
+        transition: max-height .35s
+    }
+    
+    .rhx .hx.sc .util {
+        max-height: 0
+    }
+    
+    .rhx .util .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        height: 40px
+    }
+    
+    .rhx .util b {
+        color: #fff;
+        font-weight: 600
+    }
+    
+    .rhx .util a {
+        color: var(--tlt);
+        font-weight: 700
+    }
+    
+    .rhx .util a:hover {
+        color: #fff
+    }
+    
+    .rhx .util .u-r {
+        display: flex;
+        gap: 22px;
+        align-items: center
+    }
+    
+    .rhx .bar .wrap {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        height: 86px;
+        transition: height .35s
+    }
+    
+    .rhx .hx.sc .bar .wrap {
+        height: 70px
+    }
+    
+    .rhx .logo img {
+        height: 64px;
+        width: auto;
+        transition: height .35s
+    }
+    
+    .rhx .hx.sc .logo img {
+        height: 52px
+    }
+    
+    .rhx .nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-left: auto
+    }
+    
+    .rhx .nav>a,
+    .rhx .nav .dd>button.ddb {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 13px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--nv);
+        border-radius: 10px
+    }
+    
+    .rhx .nav>a:after,
+    .rhx .nav .dd>button.ddb:after {
+        content: "";
+        position: absolute;
+        left: 13px;
+        right: 13px;
+        bottom: 4px;
+        height: 2px;
+        background: var(--tl);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .35s
+    }
+    
+    .rhx .nav>a:hover,
+    .rhx .nav .dd>button.ddb:hover {
+        color: var(--tl)
+    }
+    
+    .rhx .nav>a:hover:after,
+    .rhx .nav .dd:hover>button.ddb:after {
+        transform: scaleX(1)
+    }
+    
+    .rhx .nav .ddb .ico {
+        width: 14px;
+        height: 14px;
+        transition: transform .3s
+    }
+    
+    .rhx .dd {
+        position: relative
+    }
+    
+    .rhx .dd:hover .ddb .ico,
+    .rhx .dd.op .ddb .ico {
+        transform: rotate(180deg)
+    }
+    
+    .rhx .mm {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        width: 560px;
+        padding: 12px;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 30px 60px -20px rgba(11, 29, 51, .3);
+        border: 1px solid var(--ln);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-50%, 10px);
+        transition: .3s
+    }
+    
+    .rhx .dd:hover .mm,
+    .rhx .dd:focus-within .mm {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0)
+    }
+    
+    .rhx .mm a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--nv);
+        line-height: 1.35;
+        transition: background .25s
+    }
+    
+    .rhx .mm a span.mi {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: #EAF3F4;
+        color: var(--tl);
+        display: grid;
+        place-items: center;
+        flex: none;
+        transition: .25s
+    }
+    
+    .rhx .mm a span.mi .ico {
+        width: 18px;
+        height: 18px
+    }
+    
+    .rhx .mm a:hover {
+        background: var(--gr)
+    }
+    
+    .rhx .mm a:hover span.mi {
+        background: var(--tl);
+        color: #fff
+    }
+    
+    .rhx .nav>a.hcta {
+        margin-left: 10px;
+        padding: 13px 24px;
+        color: #fff;
+        border-radius: 999px;
+        font-weight: 700
+    }
+    
+    .rhx .nav>a.hcta:after {
+        display: none
+    }
+    
+    .rhx .nav>a.hcta:hover {
+        color: #fff
+    }
+    
+    .rhx button.burger {
+        display: none;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: var(--gr);
+        margin-left: auto;
+        position: relative
+    }
+    
+    .rhx button.burger span {
+        position: absolute;
+        left: 13px;
+        right: 13px;
+        height: 2px;
+        background: var(--nv);
+        border-radius: 2px;
+        transition: .3s
+    }
+    
+    .rhx button.burger span:nth-child(1) {
+        top: 16px
+    }
+    
+    .rhx button.burger span:nth-child(2) {
+        top: 22px
+    }
+    
+    .rhx button.burger span:nth-child(3) {
+        top: 28px
+    }
+    
+    .rhx .hx.open button.burger span:nth-child(1) {
+        top: 22px;
+        transform: rotate(45deg)
+    }
+    
+    .rhx .hx.open button.burger span:nth-child(2) {
+        opacity: 0
+    }
+    
+    .rhx .hx.open button.burger span:nth-child(3) {
+        top: 22px;
+        transform: rotate(-45deg)
+    }
+    
+    .rhx .prog {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 100%;
+        background: var(--tl);
+        transform-origin: left;
+        transform: scaleX(var(--sp, 0))
+    }
+    /* ---------- hero slider ---------- */
+    
+    .rhx .hero {
+        position: relative;
+        background: var(--dk);
+        color: #C9D5E0;
+        overflow: hidden
+    }
+    
+    .rhx .hero:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(111, 195, 204, .22) 1px, transparent 1.4px);
+        background-size: 22px 22px;
+        opacity: .5;
+        -webkit-mask-image: linear-gradient(90deg, #000 0, transparent 55%);
+        mask-image: linear-gradient(90deg, #000 0, transparent 55%);
+        pointer-events: none
+    }
+    
+    .rhx .hero-in {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+        padding-top: clamp(48px, 6vw, 80px);
+        padding-bottom: 32px
+    }
+    
+    .rhx .h-txt {
+        display: grid
+    }
+    
+    .rhx .slide {
+        grid-area: 1/1;
+        visibility: hidden;
+        align-self: center
+    }
+    
+    .rhx .slide.on {
+        visibility: visible
+    }
+    
+    .rhx .slide>* {
+        opacity: 0;
+        transform: translateY(26px);
+        transition: opacity .6s, transform .8s cubic-bezier(.2, .7, .2, 1)
+    }
+    
+    .rhx .slide.on>* {
+        opacity: 1;
+        transform: none
+    }
+    
+    .rhx .slide.on>*:nth-child(2) {
+        transition-delay: .1s
+    }
+    
+    .rhx .slide.on>*:nth-child(3) {
+        transition-delay: .2s
+    }
+    
+    .rhx .slide.on>*:nth-child(4) {
+        transition-delay: .3s
+    }
+    
+    .rhx .slide.on>*:nth-child(5) {
+        transition-delay: .4s
+    }
+    
+    .rhx .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px 8px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .07);
+        border: 1px solid rgba(255, 255, 255, .14);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: #fff;
+        margin-bottom: 24px;
+        justify-self: start
+    }
+    
+    .rhx .tag i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--tlt);
+        box-shadow: 0 0 0 0 rgba(111, 195, 204, .6);
+        animation: rhxPulse 2.2s infinite
+    }
+    
+    .rhx .ht {
+        font-size: clamp(36px, 4.6vw, 62px);
+        line-height: 1.05;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -.03em;
+        margin: 0 0 22px
+    }
+    
+    .rhx .ht em {
+        font-style: normal;
+        color: var(--tlt)
+    }
+    
+    .rhx .hp {
+        font-size: clamp(16px, 1.3vw, 18px);
+        line-height: 1.7;
+        max-width: 520px;
+        margin: 0 0 32px
+    }
+    
+    .rhx .hbtns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px
+    }
+    
+    .rhx .ticks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        margin-top: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #E2EAF1
+    }
+    
+    .rhx .ticks span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px
+    }
+    
+    .rhx .ticks .ico {
+        width: 16px;
+        height: 16px;
+        color: var(--tlt);
+        stroke-width: 2.4
+    }
+    
+    .rhx .h-media {
+        position: relative;
+        aspect-ratio: 6/5;
+        min-height: 340px
+    }
+    
+    .rhx .h-frame {
+        position: absolute;
+        inset: 0;
+        border-radius: 32px;
+        overflow: hidden;
+        background: #0F2541
+    }
+    
+    .rhx .h-frame img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.12);
+        transition: opacity 1.1s ease, transform 7.5s linear
+    }
+    
+    .rhx .h-frame img.on {
+        opacity: 1;
+        transform: scale(1)
+    }
+    
+    .rhx .h-frame:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 55%, rgba(11, 29, 51, .55));
+        pointer-events: none
+    }
+    
+    .rhx .h-ring {
+        position: absolute;
+        right: -26px;
+        top: -26px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 1.5px dashed rgba(111, 195, 204, .45);
+        animation: rhxSpin 40s linear infinite;
+        pointer-events: none
+    }
+    
+    .rhx .fcard {
+        position: absolute;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #fff;
+        border-radius: 18px;
+        padding: 14px 18px 14px 14px;
+        box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .45);
+        max-width: 290px;
+        color: var(--tx);
+        font-size: 13px;
+        line-height: 1.4;
+        animation: rhxBob 6s ease-in-out infinite
+    }
+    
+    .rhx .fcard b {
+        display: block;
+        font-size: 15px;
+        color: var(--nv);
+        margin-bottom: 2px
+    }
+    
+    .rhx .fcard .fi {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #EAF3F4;
+        color: var(--tl);
+        display: grid;
+        place-items: center;
+        flex: none
+    }
+    
+    .rhx .fc1 {
+        left: -34px;
+        bottom: 56px
+    }
+    
+    .rhx .fc2 {
+        right: 24px;
+        top: 28px;
+        animation-delay: -3s
+    }
+    
+    .rhx .h-ctrl {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        padding-top: 28px;
+        padding-bottom: 40px
+    }
+    
+    .rhx .h-tabs {
+        display: flex;
+        flex: 1;
+        gap: 18px
+    }
+    
+    .rhx button.h-tab {
+        flex: 1;
+        text-align: left;
+        color: #8DA0B3;
+        font-size: 13px;
+        font-weight: 700;
+        padding-top: 16px;
+        position: relative;
+        transition: color .3s
+    }
+    
+    .rhx button.h-tab:hover {
+        color: #fff
+    }
+    
+    .rhx button.h-tab b {
+        color: var(--tlt);
+        margin-right: 8px
+    }
+    
+    .rhx button.h-tab:before,
+    .rhx button.h-tab i {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 100%;
+        background: rgba(255, 255, 255, .16);
+        border-radius: 2px
+    }
+    
+    .rhx button.h-tab i {
+        background: var(--tlt);
+        transform: scaleX(0);
+        transform-origin: left
+    }
+    
+    .rhx button.h-tab.on {
+        color: #fff
+    }
+    
+    .rhx button.h-tab.on i {
+        animation: rhxFill var(--dur, 7s) linear forwards
+    }
+    
+    .rhx .hero.paused button.h-tab.on i {
+        animation-play-state: paused
+    }
+    
+    .rhx .h-arr {
+        display: flex;
+        gap: 10px;
+        align-items: center
+    }
+    
+    .rhx .h-arr .cnt {
+        font-size: 13px;
+        font-weight: 700;
+        color: #8DA0B3;
+        margin-right: 8px;
+        min-width: 54px
+    }
+    
+    .rhx .h-arr .cnt b {
+        color: #fff;
+        font-size: 15px
+    }
+    
+    .rhx button.ar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .25);
+        transition: background .3s, box-shadow .3s, color .3s
+    }
+    
+    .rhx button.ar:hover,
+    .rhx button.ar:focus {
+        background: #fff;
+        color: var(--nv);
+        box-shadow: inset 0 0 0 1.5px #fff
+    }
+    
+    .rhx button.ar.lt {
+        color: var(--nv);
+        box-shadow: inset 0 0 0 1.5px #C9D5DD
+    }
+    
+    .rhx button.ar.lt:hover,
+    .rhx button.ar.lt:focus {
+        background: var(--nv);
+        color: #fff;
+        box-shadow: inset 0 0 0 1.5px var(--nv)
+    }
+    
+    .rhx button.ar .ico {
+        width: 20px;
+        height: 20px
+    }
+    /* ---------- marquee ---------- */
+    
+    .rhx .mq {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        background: var(--tl);
+        color: #fff;
+        overflow: hidden;
+        padding: 18px 0;
+        font-weight: 700;
+        font-size: 15px;
+        white-space: nowrap
+    }
+    
+    .rhx .mq-t {
+        display: inline-flex;
+        animation: rhxMq 48s linear infinite
+    }
+    
+    .rhx .mq:hover .mq-t {
+        animation-play-state: paused
+    }
+    
+    .rhx .mq-t span {
+        display: inline-flex;
+        align-items: center;
+        gap: 22px;
+        padding-right: 22px
+    }
+    
+    .rhx .mq-t span:after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .55)
+    }
+    /* ---------- stats ---------- */
+    
+    .rhx .stats-w {
+        padding-top: clamp(44px, 5vw, 72px)
+    }
+    
+    .rhx .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid var(--ln);
+        border-bottom: 1px solid var(--ln);
+        background: #fff
+    }
+    
+    .rhx .st {
+        padding: 40px 28px;
+        border-right: 1px solid var(--ln);
+        position: relative;
+        transition: background .35s
+    }
+    
+    .rhx .st:last-child {
+        border-right: 0
+    }
+    
+    .rhx .st:hover {
+        background: var(--gr)
+    }
+    
+    .rhx .sti {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: #EAF3F4;
+        color: var(--tl);
+        display: grid;
+        place-items: center;
+        margin-bottom: 22px;
+        transition: background .35s, color .35s, transform .5s cubic-bezier(.2, .7, .2, 1)
+    }
+    
+    .rhx .sti .ico {
+        width: 26px;
+        height: 26px
+    }
+    
+    .rhx .st:hover .sti {
+        background: var(--tl);
+        color: #fff;
+        transform: translateY(-4px) rotate(-6deg)
+    }
+    
+    .rhx .st .n {
+        font-size: clamp(40px, 4.4vw, 58px);
+        font-weight: 800;
+        color: var(--nv);
+        letter-spacing: -.03em;
+        line-height: 1
+    }
+    
+    .rhx .st .n sup {
+        font-size: .5em;
+        color: var(--tl);
+        vertical-align: top;
+        position: relative;
+        top: .15em;
+        margin-left: 2px
+    }
+    
+    .rhx .st p {
+        margin-top: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #5B6878;
+        max-width: 200px
+    }
+    
+    .rhx .st:before {
+        content: "";
+        position: absolute;
+        left: 28px;
+        top: -1px;
+        width: 40px;
+        height: 3px;
+        background: var(--tl);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .5s
+    }
+    
+    .rhx .st:hover:before,
+    .rhx .st.in:before {
+        transform: scaleX(1)
+    }
+    /* ---------- about ---------- */
+    
+    .rhx .ab {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: clamp(40px, 6vw, 96px);
+        align-items: center
+    }
+    
+    .rhx .ab-media {
+        position: relative;
+        padding: 0 0 90px 0
+    }
+    
+    .rhx .ab-m1 {
+        border-radius: 28px;
+        overflow: hidden;
+        aspect-ratio: 4/4.4;
+        width: 84%
+    }
+    
+    .rhx .ab-m2 {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 52%;
+        aspect-ratio: 4/3;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 8px solid #fff;
+        box-shadow: 0 30px 60px -28px rgba(11, 29, 51, .45)
+    }
+    
+    .rhx .ab-m1 img,
+    .rhx .ab-m2 img {
+        width: 100%;
+        height: 118%;
+        object-fit: cover;
+        margin-top: -9%;
+        will-change: transform
+    }
+    
+    .rhx .ab-badge {
+        position: absolute;
+        left: 24px;
+        bottom: 24px;
+        z-index: 2;
+        background: var(--nv);
+        color: #fff;
+        border-radius: 18px;
+        padding: 16px 18px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: 13px;
+        line-height: 1.4;
+        max-width: 230px;
+        box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .5)
+    }
+    
+    .rhx .ab-badge b {
+        display: block;
+        font-size: 15px
+    }
+    
+    .rhx .ab-badge .ico {
+        color: var(--tlt);
+        width: 26px;
+        height: 26px
+    }
+    
+    .rhx .words {
+        font-size: clamp(19px, 1.8vw, 24px);
+        line-height: 1.55;
+        font-weight: 600;
+        color: var(--nv);
+        margin: 0 0 20px;
+        letter-spacing: -.01em
+    }
+    
+    .rhx.js .words .w {
+        color: #C3CCD6;
+        transition: color .35s
+    }
+    
+    .rhx.js .words .w.on {
+        color: var(--nv)
+    }
+    
+    .rhx .ab p.sm {
+        margin: 0 0 30px
+    }
+    
+    .rhx .pillars {
+        display: grid;
+        gap: 12px;
+        margin: 0 0 34px
+    }
+    
+    .rhx .plr {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 18px;
+        border-radius: 16px;
+        border: 1px solid var(--ln);
+        background: #fff;
+        transition: border-color .3s, transform .35s, box-shadow .35s
+    }
+    
+    .rhx .plr .pi {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #EAF3F4;
+        color: var(--tl);
+        display: grid;
+        place-items: center;
+        transition: background .3s, color .3s, transform .5s
+    }
+    
+    .rhx .plr b {
+        font-size: 17px;
+        color: var(--nv);
+        flex: 1
+    }
+    
+    .rhx .plr .ico.arw {
+        width: 18px;
+        height: 18px;
+        color: var(--tl);
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: .35s
+    }
+    
+    .rhx .plr:hover {
+        border-color: var(--tl);
+        transform: translateX(6px);
+        box-shadow: 0 16px 30px -22px rgba(11, 29, 51, .45)
+    }
+    
+    .rhx .plr:hover .pi {
+        background: var(--tl);
+        color: #fff;
+        transform: rotate(-8deg)
+    }
+    
+    .rhx .plr:hover .ico.arw {
+        opacity: 1;
+        transform: none
+    }
+    /* ---------- services explorer ---------- */
+    
+    .rhx .svs {
+        background: var(--gr)
+    }
+    
+    .rhx .sv-hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-bottom: 48px
+    }
+    
+    .rhx .sv {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr);
+        gap: clamp(28px, 4vw, 56px);
+        align-items: start
+    }
+    
+    .rhx .sv-tabs {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border-left: 2px solid #D7E0E7
+    }
+    
+    .rhx .sv-ind {
+        position: absolute;
+        left: -2px;
+        top: 0;
+        width: 2px;
+        background: var(--tl);
+        transition: transform .5s cubic-bezier(.7, 0, .2, 1), height .5s
+    }
+    
+    .rhx button.sv-tab {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 20px 8px 20px 26px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #6B7A8A;
+        line-height: 1.35;
+        transition: color .3s, padding .4s
+    }
+    
+    .rhx button.sv-tab .nm {
+        font-size: 13px;
+        font-weight: 800;
+        color: #A3B1BE;
+        min-width: 24px;
+        transition: color .3s
+    }
+    
+    .rhx button.sv-tab .ico {
+        width: 18px;
+        height: 18px;
+        margin-left: auto;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: .35s;
+        color: var(--tl)
+    }
+    
+    .rhx button.sv-tab:hover {
+        color: var(--nv)
+    }
+    
+    .rhx button.sv-tab.on {
+        color: var(--nv);
+        padding-left: 34px
+    }
+    
+    .rhx button.sv-tab.on .nm {
+        color: var(--tl)
+    }
+    
+    .rhx button.sv-tab.on .ico {
+        opacity: 1;
+        transform: none
+    }
+    
+    .rhx .sv-panels {
+        display: grid;
+        position: relative
+    }
+    
+    .rhx .sv-p {
+        grid-area: 1/1;
+        background: #fff;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 30px 70px -40px rgba(11, 29, 51, .45);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity .5s, transform .6s cubic-bezier(.2, .7, .2, 1), visibility 0s .5s
+    }
+    
+    .rhx .sv-p.on {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition-delay: 0s
+    }
+    
+    .rhx .sv-im {
+        position: relative;
+        aspect-ratio: 16/8.4;
+        overflow: hidden
+    }
+    
+    .rhx .sv-im img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.1);
+        clip-path: inset(0 0 0 100%);
+        transition: clip-path .9s cubic-bezier(.7, 0, .2, 1), transform 1.4s cubic-bezier(.2, .7, .2, 1)
+    }
+    
+    .rhx .sv-p.on .sv-im img {
+        clip-path: inset(0);
+        transform: scale(1)
+    }
+    
+    .rhx .sv-p:hover .sv-im img {
+        transform: scale(1.04)
+    }
+    
+    .rhx .sv-ic {
+        position: absolute;
+        left: 28px;
+        top: -28px;
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--tl);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 14px 28px -12px rgba(36, 124, 135, .8);
+        z-index: 2
+    }
+    
+    .rhx .sv-ic .ico {
+        width: 26px;
+        height: 26px
+    }
+    
+    .rhx .sv-b {
+        padding: 46px 32px 32px;
+        position: relative
+    }
+    
+    .rhx .sv-b p {
+        margin: 0 0 20px
+    }
+    
+    .rhx .acr {
+        background: var(--gr);
+        border-radius: 16px;
+        padding: 16px 18px;
+        margin: 0 0 22px;
+        font-size: 14px
+    }
+    
+    .rhx .acr b {
+        display: block;
+        color: var(--nv);
+        font-size: 14px;
+        margin-bottom: 8px
+    }
+    
+    .rhx .acr li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 3px 0
+    }
+    
+    .rhx .acr li .ico {
+        width: 16px;
+        height: 16px;
+        color: var(--tl);
+        margin-top: 3px;
+        stroke-width: 2.4
+    }
+    /* ---------- who we work with: expanding panels ---------- */
+    
+    .rhx .ww-hd {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: end;
+        margin-bottom: 44px
+    }
+    
+    .rhx .ex {
+        display: flex;
+        gap: 14px;
+        height: 480px
+    }
+    
+    .rhx .ex-p {
+        position: relative;
+        flex: 1;
+        border-radius: 24px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: flex .7s cubic-bezier(.7, 0, .2, 1);
+        min-width: 0;
+        background: var(--nv)
+    }
+    
+    .rhx .ex-p.on {
+        flex: 2.2
+    }
+    
+    .rhx .ex-p img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.2s cubic-bezier(.2, .7, .2, 1), opacity .5s;
+        opacity: .75
+    }
+    
+    .rhx .ex-p.on img {
+        opacity: 1;
+        transform: scale(1.05)
+    }
+    
+    .rhx .ex-p:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(11, 29, 51, .05) 35%, rgba(11, 29, 51, .85));
+        transition: opacity .5s
+    }
+    
+    .rhx .ex-c {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        padding: 26px;
+        color: #fff;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px
+    }
+    
+    .rhx .ex-c .k {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--tlt);
+        letter-spacing: .12em;
+        display: block;
+        margin-bottom: 8px
+    }
+    
+    .rhx .ex-c b {
+        font-size: 20px;
+        line-height: 1.25;
+        display: block
+    }
+    
+    .rhx .ex-c .go {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--nv);
+        display: grid;
+        place-items: center;
+        flex: none;
+        opacity: 0;
+        transform: scale(.6) rotate(-45deg);
+        transition: .45s .15s
+    }
+    
+    .rhx .ex-p.on .ex-c .go {
+        opacity: 1;
+        transform: none
+    }
+    
+    .rhx .ex-p:not(.on) .ex-c b {
+        font-size: 15.5px
+    }
+    /* ---------- why ---------- */
+    
+    .rhx .why {
+        background: var(--nv);
+        color: #BCCAD7;
+        overflow: hidden
+    }
+    
+    .rhx .why:before {
+        content: "";
+        position: absolute;
+        right: -10%;
+        top: -30%;
+        width: 60%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 1px solid rgba(111, 195, 204, .14);
+        box-shadow: 0 0 0 60px rgba(111, 195, 204, .03), 0 0 0 120px rgba(111, 195, 204, .02)
+    }
+    
+    .rhx .why-g {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: clamp(40px, 6vw, 88px);
+        align-items: center
+    }
+    
+    .rhx .why-im {
+        border-radius: 28px;
+        overflow: hidden;
+        aspect-ratio: 4/4.6
+    }
+    
+    .rhx .why-im img {
+        width: 100%;
+        height: 118%;
+        object-fit: cover;
+        margin-top: -9%
+    }
+    
+    .rhx .why p.lead {
+        margin-bottom: 34px
+    }
+    
+    .rhx .wf {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px
+    }
+    
+    .rhx .wfi {
+        position: relative;
+        padding: 24px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, .04);
+        border: 1px solid rgba(255, 255, 255, .1);
+        overflow: hidden;
+        transition: border-color .35s, transform .35s, background .35s
+    }
+    
+    .rhx .wfi:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(111, 195, 204, .16), transparent 70%);
+        opacity: 0;
+        transition: opacity .35s;
+        pointer-events: none
+    }
+    
+    .rhx .wfi:hover {
+        border-color: rgba(111, 195, 204, .5);
+        transform: translateY(-4px)
+    }
+    
+    .rhx .wfi:hover:before {
+        opacity: 1
+    }
+    
+    .rhx .wfi .wi {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: rgba(111, 195, 204, .12);
+        color: var(--tlt);
+        display: grid;
+        place-items: center;
+        margin-bottom: 16px;
+        transition: transform .5s
+    }
+    
+    .rhx .wfi:hover .wi {
+        transform: translateY(-3px) scale(1.06)
+    }
+    
+    .rhx .wfi b {
+        color: #fff;
+        font-size: 17px;
+        line-height: 1.35;
+        display: block
+    }
+    /* ---------- leadership ---------- */
+    
+    .rhx .ld {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr);
+        gap: clamp(40px, 6vw, 96px);
+        align-items: center
+    }
+    
+    .rhx .ld-name {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 20px 0 20px 22px;
+        border-left: 3px solid var(--tl);
+        margin: 6px 0 26px
+    }
+    
+    .rhx .ld-name b {
+        font-size: clamp(22px, 2.2vw, 28px);
+        color: var(--nv);
+        font-weight: 800;
+        letter-spacing: -.015em;
+        line-height: 1.2
+    }
+    
+    .rhx .ld-name em {
+        font-style: normal;
+        font-weight: 600;
+        color: var(--tl)
+    }
+    
+    .rhx .creds {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap
+    }
+    
+    .rhx .creds span {
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #EAF3F4;
+        color: var(--td);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: .06em
+    }
+    
+    .rhx .ld p {
+        margin: 0 0 16px
+    }
+    
+    .rhx .ld p.big {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--nv);
+        line-height: 1.6
+    }
+    
+    .rhx .ld-ph {
+        position: relative;
+        max-width: 420px;
+        justify-self: center;
+        width: 100%
+    }
+    
+    .rhx .ld-fr {
+        position: absolute;
+        inset: 0;
+        border-radius: 30px;
+        border: 2px solid var(--tl);
+        transform: translate(22px, 22px);
+        transition: transform .2s ease-out
+    }
+    
+    .rhx .ld-im {
+        position: relative;
+        border-radius: 30px;
+        overflow: hidden;
+        aspect-ratio: 1/1.12;
+        background: #DCE6EA;
+        transition: transform .2s ease-out
+    }
+    
+    .rhx .ld-im img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%
+    }
+    
+    .rhx .ld-tag {
+        position: absolute;
+        left: -28px;
+        bottom: 36px;
+        background: #fff;
+        border-radius: 18px;
+        padding: 14px 18px;
+        box-shadow: 0 24px 48px -20px rgba(11, 29, 51, .45);
+        font-size: 13px;
+        line-height: 1.4;
+        z-index: 2
+    }
+    
+    .rhx .ld-tag b {
+        display: block;
+        color: var(--nv);
+        font-size: 15px
+    }
+    /* ---------- faculty ---------- */
+    
+    .rhx .fac {
+        background: var(--gr)
+    }
+    
+    .rhx .fac-g {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: clamp(28px, 4vw, 56px);
+        margin-top: 44px;
+        align-items: start
+    }
+    
+    .rhx .fbox {
+        background: #fff;
+        border-radius: 26px;
+        padding: 32px;
+        box-shadow: 0 24px 60px -44px rgba(11, 29, 51, .5)
+    }
+    
+    .rhx .fbox .sub {
+        font-size: 14px;
+        color: #6B7A8A;
+        margin: -4px 0 20px
+    }
+    
+    .rhx .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px
+    }
+    
+    .rhx .chips li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--ln);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--nv);
+        background: #fff;
+        transition: background .3s, color .3s, border-color .3s, transform .3s;
+        cursor: default
+    }
+    
+    .rhx .chips li:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--tl);
+        transition: background .3s
+    }
+    
+    .rhx .chips li:hover {
+        background: var(--nv);
+        color: #fff;
+        border-color: var(--nv);
+        transform: translateY(-2px)
+    }
+    
+    .rhx .chips li:hover:before {
+        background: var(--tlt)
+    }
+    
+    .rhx.js .chips li {
+        opacity: 0;
+        transform: scale(.85);
+        transition: opacity .5s, transform .5s, background .3s, color .3s, border-color .3s
+    }
+    
+    .rhx.js .chips.in li {
+        opacity: 1;
+        transform: none
+    }
+    
+    .rhx .flt {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 18px
+    }
+    
+    .rhx button.fb {
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #5B6878;
+        background: var(--gr);
+        transition: background .3s, color .3s
+    }
+    
+    .rhx button.fb:hover {
+        color: var(--nv);
+        background: #E4EBF0
+    }
+    
+    .rhx button.fb.on,
+    .rhx button.fb.on:hover {
+        background: var(--tl);
+        color: #fff
+    }
+    
+    .rhx .fx li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 4px;
+        border-bottom: 1px solid var(--ln);
+        transition: opacity .4s, background .3s, padding .3s;
+        border-radius: 8px
+    }
+    
+    .rhx .fx li:last-child {
+        border-bottom: 0
+    }
+    
+    .rhx .fx li span {
+        font-weight: 700;
+        color: var(--nv);
+        font-size: 15px
+    }
+    
+    .rhx .fx li i {
+        font-style: normal;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--td);
+        background: #EAF3F4;
+        padding: 5px 12px;
+        border-radius: 999px;
+        white-space: nowrap
+    }
+    
+    .rhx .fx li:hover {
+        background: var(--gr);
+        padding-left: 14px;
+        padding-right: 14px
+    }
+    
+    .rhx .fx li.dim {
+        opacity: .22
+    }
+    /* ---------- approach timeline ---------- */
+    
+    .rhx .ap-hd {
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto 64px
+    }
+    
+    .rhx .ap-hd .eye {
+        justify-content: center
+    }
+    
+    .rhx .ap {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 20px
+    }
+    
+    .rhx .ap-line {
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        top: 31px;
+        height: 2px;
+        background: var(--ln)
+    }
+    
+    .rhx .ap-fill {
+        position: absolute;
+        inset: 0;
+        background: var(--tl);
+        transform-origin: left;
+        transform: scaleX(var(--p, 0))
+    }
+    
+    .rhx .ap-s {
+        position: relative;
+        text-align: center;
+        padding: 0 6px
+    }
+    
+    .rhx .ap-dot {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        margin: 0 auto 26px;
+        background: #fff;
+        border: 2px solid var(--ln);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        color: #A3B1BE;
+        font-size: 16px;
+        position: relative;
+        z-index: 1;
+        transition: background .5s, border-color .5s, color .5s, transform .5s, box-shadow .5s
+    }
+    
+    .rhx .ap-s.on .ap-dot {
+        background: var(--tl);
+        border-color: var(--tl);
+        color: #fff;
+        transform: scale(1.08);
+        box-shadow: 0 0 0 8px rgba(36, 124, 135, .12)
+    }
+    
+    .rhx .ap-s .h3 {
+        transition: color .4s
+    }
+    
+    .rhx .ap-s p {
+        font-size: 15px;
+        opacity: .55;
+        transition: opacity .5s
+    }
+    
+    .rhx .ap-s.on p {
+        opacity: 1
+    }
+    
+    .rhx .ap-s:hover .ap-dot {
+        transform: scale(1.12)
+    }
+    /* ---------- global markets ---------- */
+    
+    .rhx .gm {
+        background: var(--dk);
+        color: #BCCAD7
+    }
+    
+    .rhx .gm-hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-bottom: 48px
+    }
+    
+    .rhx .gm-g {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px
+    }
+    
+    .rhx .gmc {
+        position: relative;
+        border-radius: 26px;
+        padding: 34px 30px 30px;
+        min-height: 330px;
+        display: flex;
+        flex-direction: column;
+        background: rgba(255, 255, 255, .04);
+        border: 1px solid rgba(255, 255, 255, .1);
+        overflow: hidden;
+        transition: transform .45s cubic-bezier(.2, .7, .2, 1), border-color .4s, background .4s
+    }
+    
+    .rhx .gmc:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(111, 195, 204, .35) 1px, transparent 1.4px);
+        background-size: 16px 16px;
+        opacity: .25;
+        transition: opacity .5s, background-position 3s linear;
+        -webkit-mask-image: linear-gradient(200deg, #000, transparent 60%);
+        mask-image: linear-gradient(200deg, #000, transparent 60%)
+    }
+    
+    .rhx .gmc:hover {
+        transform: translateY(-8px);
+        border-color: rgba(111, 195, 204, .55);
+        background: rgba(36, 124, 135, .12)
+    }
+    
+    .rhx .gmc:hover:before {
+        opacity: .6;
+        background-position: 32px 32px
+    }
+    
+    .rhx .gmc .no {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--tlt);
+        letter-spacing: .12em
+    }
+    
+    .rhx .pin {
+        position: relative;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--tl);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        margin: 26px 0 0
+    }
+    
+    .rhx .pin:before,
+    .rhx .pin:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1.5px solid var(--tlt);
+        animation: rhxRing 2.6s cubic-bezier(.2, .7, .2, 1) infinite
+    }
+    
+    .rhx .pin:after {
+        animation-delay: 1.3s
+    }
+    
+    .rhx .gmc .h3 {
+        color: #fff;
+        font-size: 24px;
+        margin-top: 34px;
+        position: relative
+    }
+    
+    .rhx .gmc p {
+        position: relative;
+        font-size: 15px
+    }
+    /* ---------- blogs ---------- */
+    
+    .rhx .bl-hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-bottom: 44px
+    }
+    
+    .rhx .bl-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+        gap: clamp(24px, 3vw, 40px);
+        margin-bottom: clamp(48px, 6vw, 72px);
+        align-items: start
+    }
+    
+    .rhx .feat {
+        display: flex;
+        flex-direction: column;
+        border-radius: 24px;
+        overflow: hidden;
+        background: var(--gr);
+        transition: box-shadow .4s, transform .45s cubic-bezier(.2, .7, .2, 1)
+    }
+    
+    .rhx .feat:hover {
+        box-shadow: 0 34px 70px -44px rgba(11, 29, 51, .55);
+        transform: translateY(-4px)
+    }
+    
+    .rhx .feat .im {
+        position: relative;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        background: #E9EEF2
+    }
+    
+    .rhx .feat .im img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover
+    }
+    
+    .rhx .feat .tx {
+        padding: clamp(24px, 2.6vw, 34px);
+        display: flex;
+        flex-direction: column
+    }
+    
+    .rhx .feat .h3 {
+        font-size: clamp(21px, 1.9vw, 25px);
+        line-height: 1.25;
+        margin: 12px 0 12px
+    }
+    
+    .rhx .feat p {
+        margin: 0 0 20px;
+        font-size: 15.5px
+    }
+    
+    .rhx .lc {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: var(--tl)
+    }
+    
+    .rhx .mt {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #7A8796;
+        margin-top: 6px
+    }
+    
+    .rhx .badge {
+        position: absolute;
+        left: 16px;
+        bottom: 16px;
+        background: #fff;
+        color: var(--nv);
+        font-size: 12px;
+        font-weight: 800;
+        padding: 7px 14px;
+        border-radius: 999px;
+        letter-spacing: .06em;
+        z-index: 2;
+        box-shadow: 0 6px 16px -8px rgba(11, 29, 51, .5)
+    }
+    
+    .rhx .bl-t {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--nv);
+        padding-bottom: 14px;
+        border-bottom: 2px solid var(--nv);
+        margin: 0 0 4px
+    }
+    
+    .rhx .bl-t2 {
+        margin-bottom: 26px;
+        border-bottom: 1px solid var(--ln);
+        position: relative
+    }
+    
+    .rhx .bl-t2:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 64px;
+        height: 2px;
+        background: var(--tl)
+    }
+    
+    .rhx .br {
+        display: grid;
+        grid-template-columns: clamp(132px, 14vw, 184px) minmax(0, 1fr);
+        gap: 20px;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--ln)
+    }
+    
+    .rhx .br:last-child {
+        border-bottom: 0
+    }
+    
+    .rhx .br .im {
+        aspect-ratio: 16/9;
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--gr)
+    }
+    
+    .rhx .br .im img,
+    .rhx .bc .im img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity .3s
+    }
+    
+    .rhx .br .h3,
+    .rhx .bc .h3 {
+        font-size: 16.5px;
+        line-height: 1.38;
+        margin: 6px 0 0;
+        transition: color .3s
+    }
+    
+    .rhx .br:hover .h3,
+    .rhx .bc:hover .h3 {
+        color: var(--tl)
+    }
+    
+    .rhx .br:hover .im img,
+    .rhx .bc:hover .im img {
+        opacity: .88
+    }
+    
+    .rhx .bl-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px
+    }
+    
+    .rhx .bc {
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid var(--ln);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s, border-color .4s
+    }
+    
+    .rhx .bc:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 26px 46px -32px rgba(11, 29, 51, .55);
+        border-color: transparent
+    }
+    
+    .rhx .bc .im {
+        aspect-ratio: 16/9;
+        overflow: hidden;
+        background: var(--gr)
+    }
+    
+    .rhx .bc .tx {
+        padding: 18px 18px 20px;
+        display: flex;
+        flex-direction: column;
+        flex: 1
+    }
+    
+    .rhx .bc .mt {
+        margin: 4px 0 0
+    }
+    
+    .rhx .bc .h3 {
+        margin: 10px 0 16px
+    }
+    
+    .rhx .bc .lnk {
+        margin-top: auto;
+        font-size: 14px
+    }
+    /* ---------- accreditation & credentials readiness ---------- */
+    
+    .rhx .acr-ch {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px
+    }
+    
+    .rhx .acr-ch a {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid #D3DDE5;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--nv);
+        letter-spacing: .02em;
+        transition: background .3s, color .3s, border-color .3s
+    }
+    
+    .rhx .acr-ch a:hover {
+        background: var(--tl);
+        border-color: var(--tl);
+        color: #fff
+    }
+    
+    .rhx .acc {
+        background: var(--dk);
+        color: #C5D1DC
+    }
+    
+    .rhx .ac-hd {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: end;
+        margin-bottom: 44px
+    }
+    
+    .rhx .ac-hd .h2 {
+        margin: 0
+    }
+    
+    .rhx .acc .lead {
+        color: #B8C6D3;
+        font-size: 16.5px
+    }
+    
+    .rhx .ac-tabs {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 22px
+    }
+    
+    .rhx button.ac-tab {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 16px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .05);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12);
+        color: #fff;
+        text-align: left;
+        transition: background .35s, box-shadow .35s, transform .35s
+    }
+    
+    .rhx button.ac-tab b {
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -.01em;
+        line-height: 1.2
+    }
+    
+    .rhx button.ac-tab .ac-tt span {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #9FB0C1;
+        line-height: 1.35;
+        transition: color .35s
+    }
+    
+    .rhx button.ac-tab:hover {
+        background: rgba(255, 255, 255, .1);
+        color: #fff
+    }
+    
+    .rhx button.ac-tab.on {
+        background: var(--tl);
+        box-shadow: inset 0 0 0 1px var(--tl), 0 18px 34px -18px rgba(36, 124, 135, .9);
+        transform: translateY(-3px)
+    }
+    
+    .rhx button.ac-tab.on .ac-tt span {
+        color: #E3F4F6
+    }
+    
+    .rhx button.ac-tab.on:after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -8px;
+        width: 16px;
+        height: 16px;
+        background: var(--tl);
+        transform: translateX(-50%) rotate(45deg);
+        border-radius: 3px;
+        z-index: -1
+    }
+    
+    .rhx .ac-panels {
+        display: grid
+    }
+    
+    .rhx .ac-p {
+        grid-area: 1/1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        background: #fff;
+        border-radius: 26px;
+        overflow: hidden;
+        color: var(--tx);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity .45s, transform .55s cubic-bezier(.2, .7, .2, 1), visibility 0s .45s
+    }
+    
+    .rhx .ac-p.on {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition-delay: 0s
+    }
+    
+    .rhx .ac-im {
+        position: relative;
+        min-height: 420px;
+        overflow: hidden;
+        background: var(--nv)
+    }
+    
+    .rhx .ac-im img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.06);
+        transition: transform 1.2s cubic-bezier(.2, .7, .2, 1)
+    }
+    
+    .rhx .ac-p.on .ac-im img {
+        transform: scale(1)
+    }
+    
+    .rhx .ac-im:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(11, 29, 51, 0) 45%, rgba(11, 29, 51, .78))
+    }
+    
+    .rhx .ac-bd {
+        position: absolute;
+        left: 26px;
+        bottom: 24px;
+        z-index: 1;
+        width: clamp(112px, 11vw, 150px);
+        aspect-ratio: 1;
+        filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .45));
+        transform: scale(.8) rotate(-8deg);
+        opacity: 0;
+        transition: transform .8s cubic-bezier(.2, .9, .3, 1.3) .15s, opacity .5s .15s
+    }
+    
+    .rhx .ac-p.on .ac-bd {
+        transform: none;
+        opacity: 1
+    }
+    
+    .rhx .ac-bd img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain
+    }
+    
+    .rhx .ac-tb {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+        flex: none;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35))
+    }
+    
+    .rhx .ac-tt {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0
+    }
+    
+    .rhx .ac-b {
+        padding: clamp(28px, 3.6vw, 48px)
+    }
+    
+    .rhx .ac-k {
+        display: block;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        color: var(--tl);
+        margin-bottom: 12px
+    }
+    
+    .rhx .ac-b .h3 {
+        font-size: clamp(22px, 2vw, 27px);
+        line-height: 1.25;
+        margin: 0 0 14px
+    }
+    
+    .rhx .ac-b p {
+        margin: 0 0 22px
+    }
+    
+    .rhx .ac-st {
+        display: block;
+        color: var(--nv);
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 10px
+    }
+    
+    .rhx .ac-b ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 22px;
+        margin: 0 0 28px;
+        font-size: 14.5px;
+        line-height: 1.5
+    }
+    
+    .rhx .ac-b li {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start
+    }
+    
+    .rhx .ac-b li .ico {
+        width: 18px;
+        height: 18px;
+        color: var(--tl);
+        margin-top: 2px;
+        stroke-width: 2.4
+    }
+    
+    .rhx .ac-note {
+        margin: 22px 0 0;
+        font-size: 13px;
+        color: #8FA1B3;
+        max-width: 820px
+    }
+    /* ---------- CTA + form ---------- */
+    
+    .rhx .cta {
+        background: var(--nv);
+        color: #C3D0DC;
+        overflow: hidden
+    }
+    
+    .rhx .cta:before {
+        content: "";
+        position: absolute;
+        inset: -40px;
+        background-image: radial-gradient(rgba(111, 195, 204, .25) 1px, transparent 1.4px);
+        background-size: 26px 26px;
+        animation: rhxDrift 30s linear infinite;
+        -webkit-mask-image: linear-gradient(120deg, #000, transparent 50%);
+        mask-image: linear-gradient(120deg, #000, transparent 50%)
+    }
+    
+    .rhx .cta-g {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        gap: clamp(36px, 5vw, 80px);
+        align-items: center
+    }
+    
+    .rhx .cta .lead {
+        margin-bottom: 32px
+    }
+    
+    .rhx .cta .hbtns {
+        margin-bottom: 10px
+    }
+    
+    .rhx .cf {
+        background: #fff;
+        border-radius: 28px;
+        padding: clamp(24px, 3vw, 40px);
+        box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6);
+        color: var(--tx)
+    }
+    
+    .rhx .cf .h3 {
+        font-size: 24px;
+        margin-bottom: 6px
+    }
+    
+    .rhx .cf .sub {
+        font-size: 14.5px;
+        margin: 0 0 24px;
+        color: #5B6878
+    }
+    
+    .rhx .cf-g {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px
+    }
+    
+    .rhx .ff {
+        position: relative;
+        display: block
+    }
+    
+    .rhx .ff.w {
+        grid-column: 1/-1
+    }
+    
+    .rhx .ff input,
+    .rhx .ff select,
+    .rhx .ff textarea {
+        display: block;
+        width: 100%;
+        font: inherit;
+        font-size: 15px;
+        color: var(--nv);
+        background: #fff;
+        border: 1.5px solid #D7E0E7;
+        border-radius: 14px;
+        padding: 24px 16px 10px;
+        height: auto;
+        min-height: 58px;
+        line-height: 1.4;
+        box-shadow: none;
+        outline: 0;
+        transition: border-color .25s, box-shadow .25s;
+        -webkit-appearance: none;
+        appearance: none;
+        margin: 0
+    }
+    
+    .rhx .ff textarea {
+        resize: vertical;
+        min-height: 110px
+    }
+    
+    .rhx .ff select {
+        padding-right: 40px;
+        cursor: pointer
+    }
+    
+    .rhx .ff.sel:after {
+        content: "";
+        position: absolute;
+        right: 18px;
+        top: 26px;
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid var(--tl);
+        border-bottom: 2px solid var(--tl);
+        transform: rotate(45deg);
+        pointer-events: none
+    }
+    
+    .rhx .ff input:focus,
+    .rhx .ff select:focus,
+    .rhx .ff textarea:focus {
+        border-color: var(--tl);
+        box-shadow: 0 0 0 4px rgba(36, 124, 135, .12)
+    }
+    
+    .rhx .ff .fl {
+        position: absolute;
+        left: 17px;
+        top: 18px;
+        font-size: 15px;
+        color: #7A8796;
+        pointer-events: none;
+        transition: top .2s, font-size .2s, color .2s;
+        font-weight: 500
+    }
+    
+    .rhx .ff .fl i {
+        font-style: normal;
+        color: var(--tl)
+    }
+    
+    .rhx .ff input:focus+.fl,
+    .rhx .ff input:not(:placeholder-shown)+.fl,
+    .rhx .ff textarea:focus+.fl,
+    .rhx .ff textarea:not(:placeholder-shown)+.fl,
+    .rhx .ff select+.fl {
+        top: 8px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--tl);
+        letter-spacing: .04em
+    }
+    
+    .rhx button.cf-btn {
+        margin-top: 20px;
+        width: 100%;
+        justify-content: center;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 24px;
+        border-radius: 999px;
+        background: var(--tl);
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+        transition: background .3s, transform .3s
+    }
+    
+    .rhx button.cf-btn:hover,
+    .rhx button.cf-btn:focus {
+        background: var(--td);
+        color: #fff;
+        transform: translateY(-2px)
+    }
+    
+    .rhx button.cf-btn .ico {
+        width: 18px;
+        height: 18px;
+        transition: transform .3s
+    }
+    
+    .rhx button.cf-btn:hover .ico {
+        transform: translateX(5px)
+    }
+    
+    .rhx .cf-note {
+        font-size: 12.5px;
+        color: #7A8796;
+        margin-top: 12px;
+        text-align: center
+    }
+    /* ---------- footer ---------- */
+    
+    .rhx .ft {
+        background: var(--dk);
+        color: #9FB0C1;
+        padding: 72px 0 28px;
+        font-size: 15px
+    }
+    
+    .rhx .ft-g {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+        gap: 40px
+    }
+    
+    .rhx .ft-logo {
+        display: inline-block;
+        background: #fff;
+        border-radius: 16px;
+        padding: 10px 14px;
+        margin-bottom: 18px
+    }
+    
+    .rhx .ft-logo img {
+        height: 62px;
+        width: auto
+    }
+    
+    .rhx .ft b.t {
+        display: block;
+        color: #fff;
+        font-size: 15px;
+        margin-bottom: 16px
+    }
+    
+    .rhx .ft-g a {
+        display: block;
+        padding: 4px 0;
+        transition: color .25s, transform .25s
+    }
+    
+    .rhx .ft-g a:hover {
+        color: var(--tlt);
+        transform: translateX(4px)
+    }
+    
+    .rhx .ft-b {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        border-top: 1px solid rgba(255, 255, 255, .1);
+        margin-top: 48px;
+        padding-top: 24px;
+        font-size: 13.5px
+    }
+    
+    .rhx button.top {
+        position: relative;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: rgba(255, 255, 255, .06);
+        transition: background .3s
+    }
+    
+    .rhx button.top:hover,
+    .rhx button.top:focus {
+        background: var(--tl);
+        color: #fff
+    }
+    
+    .rhx button.top svg.rg {
+        position: absolute;
+        inset: 0;
+        width: 52px;
+        height: 52px;
+        transform: rotate(-90deg)
+    }
+    
+    .rhx button.top svg.rg circle {
+        fill: none;
+        stroke: var(--tlt);
+        stroke-width: 2;
+        stroke-dasharray: 150.8;
+        stroke-dashoffset: calc(150.8 - 150.8 * var(--sp, 0))
+    }
+    
+    .rhx button.top .ico {
+        width: 20px;
+        height: 20px
+    }
+    /* ---------- keyframes ---------- */
+    
+    @keyframes rhxFill {
+        to {
+            transform: scaleX(1)
+        }
+    }
+    
+    @keyframes rhxMq {
+        to {
+            transform: translateX(-50%)
+        }
+    }
+    
+    @keyframes rhxBob {
+        0%,
+        100% {
+            transform: translateY(0)
+        }
+        50% {
+            transform: translateY(-10px)
+        }
+    }
+    
+    @keyframes rhxSpin {
+        to {
+            transform: rotate(360deg)
+        }
+    }
+    
+    @keyframes rhxPulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(111, 195, 204, .6)
+        }
+        80%,
+        100% {
+            box-shadow: 0 0 0 10px rgba(111, 195, 204, 0)
+        }
+    }
+    
+    @keyframes rhxRing {
+        0% {
+            transform: scale(1);
+            opacity: .9
+        }
+        100% {
+            transform: scale(1.9);
+            opacity: 0
+        }
+    }
+    
+    @keyframes rhxDrift {
+        to {
+            transform: translate(26px, 26px)
+        }
+    }
+    /* ---------- responsive ---------- */
+    
+    @media (max-width:1100px) {
+        .rhx .nav>a,
+        .rhx .nav .dd>button.ddb {
+            padding: 10px 9px;
+            font-size: 14px
+        }
+        .rhx .nav>a.hcta {
+            display: none
+        }
+    }
+    
+    @media (max-width:960px) {
+        .rhx .util .u-r span {
+            display: none
+        }
+        .rhx button.burger {
+            display: block
+        }
+        .rhx .bar .wrap {
+            height: 74px
+        }
+        .rhx .logo img {
+            height: 54px
+        }
+        .rhx .nav {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 100%;
+            background: #fff;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            padding: 8px 20px 22px;
+            box-shadow: 0 24px 40px -20px rgba(11, 29, 51, .35);
+            border-top: 1px solid var(--ln);
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            transition: max-height .45s, opacity .3s, visibility 0s .45s;
+            margin: 0
+        }
+        .rhx .hx.open .nav {
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            opacity: 1;
+            visibility: visible;
+            transition: max-height .45s, opacity .3s
+        }
+        .rhx .nav>a,
+        .rhx .nav .dd>button.ddb {
+            width: 100%;
+            padding: 15px 4px;
+            font-size: 16px;
+            border-bottom: 1px solid var(--ln);
+            border-radius: 0;
+            justify-content: space-between
+        }
+        .rhx .nav>a:after,
+        .rhx .nav .dd>button.ddb:after {
+            display: none
+        }
+        .rhx .mm {
+            position: static;
+            width: auto;
+            transform: none;
+            opacity: 1;
+            visibility: visible;
+            box-shadow: none;
+            border: 0;
+            grid-template-columns: 1fr;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s;
+            border-radius: 0
+        }
+        .rhx .dd:hover .mm,
+        .rhx .dd:focus-within .mm {
+            transform: none
+        }
+        .rhx .dd.op .mm {
+            max-height: 520px;
+            padding: 6px 0
+        }
+        .rhx .dd:not(.op):hover .ddb .ico {
+            transform: none
+        }
+        .rhx .nav>a.hcta {
+            display: inline-flex;
+            justify-content: center;
+            margin: 18px 0 0;
+            border-bottom: 0;
+            padding: 15px 24px
+        }
+        .rhx .hero-in {
+            grid-template-columns: 1fr;
+            gap: 34px
+        }
+        .rhx .h-media {
+            order: -1;
+            aspect-ratio: 16/11;
+            min-height: 0
+        }
+        .rhx .fc1 {
+            left: 12px;
+            bottom: 14px
+        }
+        .rhx .fc2 {
+            display: none
+        }
+        .rhx .h-ring {
+            display: none
+        }
+        .rhx .ab,
+        .rhx .why-g,
+        .rhx .ld,
+        .rhx .cta-g,
+        .rhx .fac-g,
+        .rhx .ww-hd {
+            grid-template-columns: 1fr
+        }
+        .rhx .ld-ph {
+            order: -1;
+            max-width: 360px
+        }
+        .rhx .sv {
+            grid-template-columns: 1fr
+        }
+        .rhx .sv-tabs {
+            flex-direction: row;
+            overflow-x: auto;
+            border-left: 0;
+            gap: 8px;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+            margin: 0 -20px;
+            padding-left: 20px;
+            padding-right: 20px
+        }
+        .rhx .sv-tabs::-webkit-scrollbar {
+            display: none
+        }
+        .rhx .sv-ind {
+            display: none
+        }
+        .rhx button.sv-tab {
+            flex: none;
+            padding: 11px 18px;
+            font-size: 14px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--ln);
+            white-space: nowrap
+        }
+        .rhx button.sv-tab.on {
+            padding-left: 18px;
+            background: var(--nv);
+            color: #fff;
+            border-color: var(--nv)
+        }
+        .rhx button.sv-tab.on .nm {
+            color: var(--tlt)
+        }
+        .rhx button.sv-tab .ico {
+            display: none
+        }
+        .rhx .ex {
+            flex-direction: column;
+            height: auto
+        }
+        .rhx .ex-p,
+        .rhx .ex-p.on {
+            flex: none;
+            height: 200px
+        }
+        .rhx .ex-p img {
+            opacity: 1
+        }
+        .rhx .ex-p .ex-c .go {
+            opacity: 1;
+            transform: none;
+            width: 40px;
+            height: 40px
+        }
+        .rhx .ex-p:not(.on) .ex-c b {
+            font-size: 18px
+        }
+        .rhx .wf {
+            grid-template-columns: 1fr 1fr
+        }
+        .rhx .ap {
+            grid-template-columns: 1fr;
+            gap: 0;
+            padding-left: 0
+        }
+        .rhx .ap-line {
+            left: 31px;
+            right: auto;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            height: auto
+        }
+        .rhx .ap-fill {
+            transform-origin: top;
+            transform: scaleY(var(--p, 0))
+        }
+        .rhx .ap-s {
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            column-gap: 20px;
+            text-align: left;
+            padding: 0 0 28px
+        }
+        .rhx .ap-dot {
+            grid-row: 1/3;
+            margin: 0
+        }
+        .rhx .ap-s .h3 {
+            align-self: end;
+            margin-top: 6px
+        }
+        .rhx .gm-g {
+            grid-template-columns: 1fr
+        }
+        .rhx .gmc {
+            min-height: 0
+        }
+        .rhx .bl-top {
+            grid-template-columns: 1fr
+        }
+        .rhx .bl-grid {
+            grid-template-columns: 1fr 1fr
+        }
+        .rhx .ac-hd {
+            grid-template-columns: 1fr;
+            gap: 14px
+        }
+        .rhx .ac-tabs {
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+            margin: 0 -20px 18px;
+            padding: 4px 20px 12px;
+            scroll-padding-inline: 20px;
+            scroll-snap-type: x proximity
+        }
+        .rhx .ac-tabs::-webkit-scrollbar {
+            display: none
+        }
+        .rhx button.ac-tab {
+            flex: none;
+            min-width: 220px;
+            scroll-snap-align: start
+        }
+        .rhx button.ac-tab.on {
+            transform: none
+        }
+        .rhx button.ac-tab.on:after {
+            display: none
+        }
+        .rhx .ac-p {
+            grid-template-columns: 1fr
+        }
+        .rhx .ac-im {
+            min-height: 0;
+            aspect-ratio: 16/9
+        }
+        .rhx .stats {
+            grid-template-columns: 1fr 1fr
+        }
+        .rhx .st:nth-child(2) {
+            border-right: 0
+        }
+        .rhx .st:nth-child(-n+2) {
+            border-bottom: 1px solid var(--ln)
+        }
+        .rhx .ft-g {
+            grid-template-columns: 1fr 1fr
+        }
+    }
+    
+    @media (max-width:600px) {
+        .rhx .util {
+            display: none
+        }
+        .rhx .ht {
+            font-size: 34px
+        }
+        .rhx .h-tabs {
+            gap: 10px
+        }
+        .rhx button.h-tab span {
+            display: none
+        }
+        .rhx .h-ctrl {
+            gap: 16px
+        }
+        .rhx .h-arr .cnt {
+            display: none
+        }
+        .rhx button.ar {
+            width: 46px;
+            height: 46px
+        }
+        .rhx .fcard {
+            max-width: 240px;
+            padding: 10px 14px 10px 10px
+        }
+        .rhx .fcard .fi {
+            width: 38px;
+            height: 38px
+        }
+        .rhx .hbtns .btn {
+            flex: 1 1 100%;
+            justify-content: center
+        }
+        .rhx .st {
+            padding: 28px 18px
+        }
+        .rhx .sti {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 16px
+        }
+        .rhx .sti .ico {
+            width: 22px;
+            height: 22px
+        }
+        .rhx .ab-media {
+            padding-bottom: 60px
+        }
+        .rhx .ab-badge {
+            left: 12px;
+            bottom: 12px;
+            max-width: 200px
+        }
+        .rhx .wf {
+            grid-template-columns: 1fr
+        }
+        .rhx .ld-tag {
+            left: 8px;
+            bottom: 16px
+        }
+        .rhx .ld-fr {
+            transform: translate(12px, 12px)
+        }
+        .rhx .fbox {
+            padding: 22px
+        }
+        .rhx .fx li {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px
+        }
+        .rhx .cf-g {
+            grid-template-columns: 1fr
+        }
+        .rhx .bl-grid {
+            grid-template-columns: 1fr;
+            gap: 0
+        }
+        .rhx .bc {
+            display: grid;
+            grid-template-columns: 120px minmax(0, 1fr);
+            gap: 16px;
+            align-items: center;
+            border: 0;
+            border-bottom: 1px solid var(--ln);
+            border-radius: 0;
+            padding: 16px 0;
+            background: none
+        }
+        .rhx .bc:hover {
+            transform: none;
+            box-shadow: none
+        }
+        .rhx .bc .im {
+            border-radius: 10px
+        }
+        .rhx .bc .tx {
+            padding: 0
+        }
+        .rhx .bc .h3,
+        .rhx .br .h3 {
+            font-size: 15px;
+            margin: 4px 0 0
+        }
+        .rhx .bc .lnk {
+            display: none
+        }
+        .rhx .br {
+            grid-template-columns: 120px minmax(0, 1fr);
+            gap: 16px;
+            padding: 16px 0
+        }
+        .rhx .br .im {
+            border-radius: 10px
+        }
+        .rhx .lc {
+            font-size: 11px
+        }
+        .rhx button.ac-tab {
+            min-width: 200px;
+            padding: 12px 14px
+        }
+        .rhx button.ac-tab b {
+            font-size: 17px
+        }
+        .rhx .ac-tb {
+            width: 40px;
+            height: 40px
+        }
+        .rhx .ac-b ul {
+            grid-template-columns: 1fr
+        }
+        .rhx .ac-b .btn {
+            width: 100%;
+            justify-content: center
+        }
+        .rhx .ac-bd {
+            left: 16px;
+            bottom: 14px;
+            width: 96px
+        }
+        .rhx .sv-b {
+            padding: 42px 22px 26px
+        }
+        .rhx .ft-g {
+            grid-template-columns: 1fr
+        }
+        .rhx .ft-b {
+            flex-direction: column-reverse;
+            align-items: flex-start
+        }
+    }
+    
+    @media (prefers-reduced-motion:reduce) {
+        .rhx *,
+        .rhx *:before,
+        .rhx *:after {
+            animation: none!important;
+            transition-duration: .01s!important;
+            transition-delay: 0s!important
+        }
+        .rhx.js [data-r] {
+            opacity: 1;
+            transform: none;
+            clip-path: none
+        }
+        .rhx.js .words .w {
+            color: var(--nv)
+        }
+        .rhx.js .chips li {
+            opacity: 1;
+            transform: none
+        }
+    }
+</style>
+
+<div class="rhx" id="rhx">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="rx-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="rx-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="rx-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="rx-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="rx-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="rx-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="rx-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+<symbol id="rx-micro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
+<symbol id="rx-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/><path d="M7 11h3l1-2 2 4 1-2h3"/></symbol>
+<symbol id="rx-build" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5M9 10h.01M15 10h.01M12 10h.01"/></symbol>
+<symbol id="rx-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="rx-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+<symbol id="rx-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+<symbol id="rx-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="rx-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+<symbol id="rx-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="rx-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="rx-steps" viewBox="0 0 24 24"><path d="M4 20h5v-5h5v-5h6"/><path d="M16 6l4 4-4 4"/></symbol>
+</defs></svg>
+
+    <!-- HEADER -->
+    <header class="hx" id="rhx-hd">
+        <div class="util">
+            <div class="wrap"><span><b>International Healthcare Consulting</b> · Florida, United States</span>
+                <div class="u-r"><span>[EMAIL ADDRESS]</span><span>[PHONE NUMBER]</span><a href="#rhx-cta">Schedule a Consultation →</a></div>
+            </div>
+        </div>
+        <div class="bar">
+            <div class="wrap">
+                <a class="logo" href="#"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/Radiant-Healthcare-Logo.png" alt="Radiant Healthcare Consultancy Group"></a>
+                <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="rhx-nav"><span></span><span></span><span></span></button>
+                <nav class="nav" id="rhx-nav">
+                    <a href="#">Home</a><a href="#rhx-about">About Us</a>
+                    <div class="dd"><button type="button" class="ddb" aria-expanded="false">Services <svg class="ico"><use href="#rx-down"/></svg></button>
+                        <div class="mm">
+                            <a href="#rhx-services" data-sv="0"><span class="mi"><svg class="ico"><use href="#rx-shield"/></svg></span>JCI Accreditation &amp; Readiness</a>
+                            <a href="#rhx-services" data-sv="1"><span class="mi"><svg class="ico"><use href="#rx-chart"/></svg></span>Clinical Quality Improvement</a>
+                            <a href="#rhx-services" data-sv="2"><span class="mi"><svg class="ico"><use href="#rx-micro"/></svg></span>Epidemiology &amp; Infection Prevention</a>
+                            <a href="#rhx-services" data-sv="3"><span class="mi"><svg class="ico"><use href="#rx-heart"/></svg></span>Patient Safety &amp; Clinical Governance</a>
+                            <a href="#rhx-services" data-sv="4"><span class="mi"><svg class="ico"><use href="#rx-build"/></svg></span>Hospital Commissioning &amp; Operations</a>
+                            <a href="#rhx-services" data-sv="5"><span class="mi"><svg class="ico"><use href="#rx-globe"/></svg></span>Medical Tourism &amp; International Healthcare</a>
+                        </div>
+                    </div>
+                    <a href="#rhx-serve">Industries</a><a href="#rhx-services" data-sv="5">Medical Tourism</a><a href="#rhx-blogs">Blogs</a><a href="#rhx-contact">Contact</a>
+                    <a class="btn hcta" href="#rhx-cta">Schedule a Consultation</a>
+                </nav>
+            </div>
+        </div>
+        <div class="prog" aria-hidden="true"></div>
+    </header>
+
+    <!-- HERO SLIDER -->
+    <section class="hero" id="rhx-hero" aria-roledescription="carousel" aria-label="Radiant Healthcare highlights">
+        <div class="wrap hero-in">
+            <div class="h-txt" aria-live="polite">
+                <div class="slide on" data-i="0">
+                    <span class="tag"><i></i>International Healthcare Consulting</span>
+                    <h1 class="ht">Transforming Healthcare Through <em>Quality, Safety</em> &amp; Global Standards.</h1>
+                    <p class="hp">Empowering hospitals and healthcare organizations to achieve accreditation readiness, strengthen clinical governance, improve patient safety and deliver measurable clinical excellence.</p>
+                    <div class="hbtns"><a class="btn" href="#rhx-cta">Schedule a Consultation <svg class="ico"><use href="#rx-arrow"/></svg></a><a class="btn gh" href="#rhx-services">Explore Our Services</a></div>
+                    <div class="ticks"><span><svg class="ico"><use href="#rx-check"/></svg>Accreditation readiness</span><span><svg class="ico"><use href="#rx-check"/></svg>Clinical governance</span><span><svg class="ico"><use href="#rx-check"/></svg>Patient safety</span></div>
+                </div>
+                <div class="slide" data-i="1" aria-hidden="true">
+                    <span class="tag"><i></i>Accreditation Readiness</span>
+                    <h2 class="ht">From Gap Assessment to <em>Implementation.</em></h2>
+                    <p class="hp">Preparing healthcare organizations for accreditation through gap assessments, readiness planning and quality improvement strategies.</p>
+                    <div class="hbtns"><a class="btn" href="#rhx-cta">Schedule a Consultation <svg class="ico"><use href="#rx-arrow"/></svg></a><a class="btn gh" href="#rhx-services">JCI Accreditation &amp; Readiness</a></div>
+                </div>
+                <div class="slide" data-i="2" aria-hidden="true">
+                    <span class="tag"><i></i>Global Standards</span>
+                    <h2 class="ht">Experience That Translates Into <em>Measurable Improvement.</em></h2>
+                    <p class="hp">Our consulting approach combines healthcare leadership experience, clinical quality expertise and international healthcare standards to help organizations move beyond compliance toward sustainable performance.</p>
+                    <div class="hbtns"><a class="btn" href="#rhx-cta">Schedule a Consultation <svg class="ico"><use href="#rx-arrow"/></svg></a><a class="btn gh" href="#rhx-approach">Our Approach</a></div>
+                </div>
+            </div>
+            <div class="h-media">
+                <div class="h-ring"></div>
+                <div class="h-frame">
+                    <img class="on" src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/hero-boardroom.jpg" alt="Healthcare leaders in a boardroom presentation">
+                    <img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-accreditation-2.jpg" alt="Clinical leaders meeting around a conference table">
+                    <img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/why-team-discussion.jpg" alt="Medical professionals discussing patient care">
+                </div>
+                <div class="fcard fc1"><span class="fi"><svg class="ico"><use href="#rx-shield"/></svg></span><span><b>Accreditation readiness</b>From gap assessment to implementation</span></div>
+                <div class="fcard fc2"><span class="fi"><svg class="ico"><use href="#rx-globe"/></svg></span><span><b>Global standards</b>Evidence-based frameworks</span></div>
+            </div>
+        </div>
+        <div class="wrap h-ctrl">
+            <div class="h-tabs" role="tablist">
+                <button type="button" class="h-tab on" role="tab" aria-selected="true" data-go="0"><i></i><b>01</b><span>Quality &amp; Safety</span></button>
+                <button type="button" class="h-tab" role="tab" aria-selected="false" data-go="1"><i></i><b>02</b><span>Accreditation Readiness</span></button>
+                <button type="button" class="h-tab" role="tab" aria-selected="false" data-go="2"><i></i><b>03</b><span>Global Standards</span></button>
+            </div>
+            <div class="h-arr"><span class="cnt"><b>01</b> / 03</span>
+                <button type="button" class="ar" data-dir="-1" aria-label="Previous slide"><svg class="ico"><use href="#rx-left"/></svg></button>
+                <button type="button" class="ar" data-dir="1" aria-label="Next slide"><svg class="ico"><use href="#rx-arrow"/></svg></button></div>
+        </div>
+    </section>
+
+    <!-- SERVICE AREAS MARQUEE -->
+    <div class="mq" aria-label="Service areas">
+        <div class="mq-t">
+            <span>JCI Accreditation &amp; Readiness</span><span>Clinical Quality Improvement</span><span>Healthcare Epidemiology &amp; Infection Prevention</span><span>Patient Safety &amp; Clinical Governance</span><span>Hospital Commissioning &amp; Operations</span><span>Medical Tourism &amp; International Healthcare</span><span>Healthcare Capacity Building</span><span>Aesthetic Medicine &amp; Plastic Surgery</span><span>Webinars &amp; Seminars</span><span>Corporate Occupational Health</span>
+            <span aria-hidden="true">JCI Accreditation &amp; Readiness</span><span aria-hidden="true">Clinical Quality Improvement</span><span aria-hidden="true">Healthcare Epidemiology &amp; Infection Prevention</span><span aria-hidden="true">Patient Safety &amp; Clinical Governance</span>
+            <span aria-hidden="true">Hospital Commissioning &amp; Operations</span><span aria-hidden="true">Medical Tourism &amp; International Healthcare</span><span aria-hidden="true">Healthcare Capacity Building</span><span aria-hidden="true">Aesthetic Medicine &amp; Plastic Surgery</span>
+            <span aria-hidden="true">Webinars &amp; Seminars</span><span aria-hidden="true">Corporate Occupational Health</span>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="wrap stats-w">
+        <div class="stats">
+            <div class="st" data-r="up"><span class="sti"><svg class="ico"><use href="#rx-clock"/></svg></span>
+                <div class="n"><span data-count="25">25</span><sup>+</sup></div>
+                <p>Years of experience in healthcare leadership</p>
+            </div>
+            <div class="st" data-r="up" style="--d:.1s"><span class="sti"><svg class="ico"><use href="#rx-layers"/></svg></span>
+                <div class="n"><span data-count="10">10</span></div>
+                <p>Consulting service areas</p>
+            </div>
+            <div class="st" data-r="up" style="--d:.2s"><span class="sti"><svg class="ico"><use href="#rx-globe"/></svg></span>
+                <div class="n"><span data-count="3">3</span></div>
+                <p>Priority markets: USA, GCC &amp; Southeast Asia</p>
+            </div>
+            <div class="st" data-r="up" style="--d:.3s"><span class="sti"><svg class="ico"><use href="#rx-steps"/></svg></span>
+                <div class="n"><span data-count="5">5</span></div>
+                <p>Step approach, from assessment to sustained results</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="sec" id="rhx-about">
+        <div class="wrap ab">
+            <div class="ab-media">
+                <div class="ab-m1" data-r="mask"><img data-px="0.06" src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/about-clinical-team.jpg" alt="Clinical team reviewing information together"></div>
+                <div class="ab-m2" data-r="zoom" style="--d:.35s"><img data-px="-0.05" src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/about-quality-review.jpg" alt="Team reviewing performance charts"></div>
+                <div class="ab-badge" data-r="up" style="--d:.5s"><svg class="ico"><use href="#rx-steps"/></svg><span><b>Strategy to delivery</b>Practical implementation</span></div>
+            </div>
+            <div>
+                <span class="eye" data-r="up">Who We Are</span>
+                <h2 class="h2" data-r="up" style="--d:.08s">Advancing Healthcare Excellence Through <em>Strategic Consulting</em></h2>
+                <p class="words" data-words>Radiant Healthcare Consultancy Group partners with hospitals, healthcare systems, clinics and laboratories to strengthen clinical quality, patient safety, infection prevention and operational performance.</p>
+                <p class="sm" data-r="up">Through evidence-based strategies, international standards and practical implementation, we help healthcare organizations build reliable systems that support sustainable improvements in patient care.</p>
+                <div class="pillars">
+                    <div class="plr" data-r="right"><span class="pi"><svg class="ico"><use href="#rx-award"/></svg></span><b>Clinical Excellence</b><svg class="ico arw"><use href="#rx-arrow"/></svg></div>
+                    <div class="plr" data-r="right" style="--d:.1s"><span class="pi"><svg class="ico"><use href="#rx-shield"/></svg></span><b>Patient Safety</b><svg class="ico arw"><use href="#rx-arrow"/></svg></div>
+                    <div class="plr" data-r="right" style="--d:.2s"><span class="pi"><svg class="ico"><use href="#rx-globe"/></svg></span><b>International Standards</b><svg class="ico arw"><use href="#rx-arrow"/></svg></div>
+                </div>
+                <a class="btn" href="#" data-r="up">Learn More About Us <svg class="ico"><use href="#rx-arrow"/></svg></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES EXPLORER -->
+    <section class="sec svs" id="rhx-services">
+        <div class="wrap">
+            <div class="sv-hd">
+                <div><span class="eye" data-r="up">Our Expertise</span>
+                    <h2 class="h2" data-r="up" style="--d:.08s">Comprehensive Healthcare <em>Consulting Solutions</em></h2>
+                    <p class="lead" data-r="up" style="--d:.16s">Helping healthcare organizations improve performance, strengthen governance and prepare for internationally recognized healthcare standards.</p>
+                </div>
+                <a class="btn" href="#rhx-cta" data-r="up">Schedule a Consultation <svg class="ico"><use href="#rx-arrow"/></svg></a>
+            </div>
+            <div class="sv">
+                <div class="sv-tabs" role="tablist" data-r="left">
+                    <span class="sv-ind" aria-hidden="true"></span>
+                    <button type="button" class="sv-tab on" role="tab" aria-selected="true" data-t="0"><span class="nm">01</span>JCI Accreditation &amp; Readiness<svg class="ico"><use href="#rx-arrow"/></svg></button>
+                    <button type="button" class="sv-tab" role="tab" aria-selected="false" data-t="1"><span class="nm">02</span>Clinical Quality Improvement<svg class="ico"><use href="#rx-arrow"/></svg></button>
+                    <button type="button" class="sv-tab" role="tab" aria-selected="false" data-t="2"><span class="nm">03</span>Healthcare Epidemiology &amp; Infection Prevention<svg class="ico"><use href="#rx-arrow"/></svg></button>
+                    <button type="button" class="sv-tab" role="tab" aria-selected="false" data-t="3"><span class="nm">04</span>Patient Safety &amp; Clinical Governance<svg class="ico"><use href="#rx-arrow"/></svg></button>
+                    <button type="button" class="sv-tab" role="tab" aria-selected="false" data-t="4"><span class="nm">05</span>Hospital Commissioning &amp; Operations<svg class="ico"><use href="#rx-arrow"/></svg></button>
+                    <button type="button" class="sv-tab" role="tab" aria-selected="false" data-t="5"><span class="nm">06</span>Medical Tourism &amp; International Healthcare<svg class="ico"><use href="#rx-arrow"/></svg></button>
+                </div>
+                <div class="sv-panels" data-r="up" style="--d:.15s">
+                    <div class="sv-p on" role="tabpanel">
+                        <div class="sv-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-accreditation-2.jpg" alt="Clinical leaders meeting around a conference table"></div>
+                        <div class="sv-b"><span class="sv-ic"><svg class="ico"><use href="#rx-shield"/></svg></span>
+                            <h3 class="h3">JCI Accreditation &amp; Readiness</h3>
+                            <p>Preparing healthcare organizations for accreditation through gap assessments, readiness planning and quality improvement strategies.</p>
+                            <div class="acr"><b>Additional Accreditation &amp; Credentials Readiness</b>
+                                <div class="acr-ch"><a href="#rhx-accr" data-acr="1">AAA</a><a href="#rhx-accr" data-acr="2">ISO 15189</a><a href="#rhx-accr" data-acr="3">CAP</a><a href="#rhx-accr" data-acr="4">MAGNET</a></div>
+                            </div><a class="lnk" href="#rhx-accr" data-acr="0">Explore Accreditation Readiness <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                    </div>
+                    <div class="sv-p" role="tabpanel">
+                        <div class="sv-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-clinical-quality.jpg" alt="Medical team collaborating on healthcare data"></div>
+                        <div class="sv-b"><span class="sv-ic"><svg class="ico"><use href="#rx-chart"/></svg></span>
+                            <h3 class="h3">Clinical Quality Improvement</h3>
+                            <p>Strengthening clinical performance through measurable KPIs, standardized care pathways and continuous improvement.</p><a class="lnk" href="#">Explore Service <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                    </div>
+                    <div class="sv-p" role="tabpanel">
+                        <div class="sv-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-infection-prevention.jpg" alt="Infection prevention specialists in protective equipment"></div>
+                        <div class="sv-b"><span class="sv-ic"><svg class="ico"><use href="#rx-micro"/></svg></span>
+                            <h3 class="h3">Healthcare Epidemiology &amp; Infection Prevention</h3>
+                            <p>Developing effective infection prevention programmes, surveillance systems and strategies to reduce healthcare-associated infections.</p><a class="lnk" href="#">Explore Service <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                    </div>
+                    <div class="sv-p" role="tabpanel">
+                        <div class="sv-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-patient-safety.jpg" alt="Nurse and physician reviewing a patient safety record"></div>
+                        <div class="sv-b"><span class="sv-ic"><svg class="ico"><use href="#rx-heart"/></svg></span>
+                            <h3 class="h3">Patient Safety &amp; Clinical Governance</h3>
+                            <p>Building reliable patient safety systems, strengthening accountability and improving clinical risk management.</p><a class="lnk" href="#">Explore Service <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                    </div>
+                    <div class="sv-p" role="tabpanel">
+                        <div class="sv-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-commissioning.jpg" alt="Project team reviewing hospital construction plans"></div>
+                        <div class="sv-b"><span class="sv-ic"><svg class="ico"><use href="#rx-build"/></svg></span>
+                            <h3 class="h3">Hospital Commissioning &amp; Operations</h3>
+                            <p>Supporting healthcare organizations in operational readiness, hospital development and clinical process improvement.</p><a class="lnk" href="#">Explore Service <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                    </div>
+                    <div class="sv-p" role="tabpanel">
+                        <div class="sv-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-medical-tourism.jpg" alt="Modern international hospital concourse"></div>
+                        <div class="sv-b"><span class="sv-ic"><svg class="ico"><use href="#rx-globe"/></svg></span>
+                            <h3 class="h3">Medical Tourism &amp; International Healthcare</h3>
+                            <p>Helping healthcare organizations strengthen international standards, develop institutional capabilities and prepare for international patients.</p><a class="lnk" href="#">Explore Service <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCREDITATION & CREDENTIALS READINESS (tabs) -->
+    <section class="sec acc on-dk" id="rhx-accr">
+        <div class="wrap">
+            <div class="ac-hd">
+                <div><span class="eye lt" data-r="up">JCI Accreditation &amp; Readiness</span>
+                    <h2 class="h2" data-r="up" style="--d:.08s">Additional Accreditation &amp; <em>Credentials Readiness</em></h2>
+                </div>
+                <p class="lead" data-r="up" style="--d:.16s">Alongside JCI, we help hospitals, laboratories and nursing services prepare for other internationally recognized accreditation and credentialing programs. Select a program to see how we support readiness.</p>
+            </div>
+            <div class="ac-tabs" role="tablist" aria-label="Accreditation and credentialing programs" data-r="up" style="--d:.2s">
+                <button type="button" class="ac-tab on" role="tab" id="rhx-act0" aria-controls="rhx-acp0" aria-selected="true" tabindex="0"><img class="ac-tb" src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/jci-badge.webp" alt="" aria-hidden="true"><span class="ac-tt"><b>JCI</b><span>Joint Commission International</span></span></button>
+                <button type="button" class="ac-tab" role="tab" id="rhx-act1" aria-controls="rhx-acp1" aria-selected="false" tabindex="-1"><img class="ac-tb" src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/aaalog.png" alt="" aria-hidden="true"><span class="ac-tt"><b>AAA</b><span>American Accreditation Association</span></span></button>
+                <button type="button" class="ac-tab" role="tab" id="rhx-act2" aria-controls="rhx-acp2" aria-selected="false" tabindex="-1"><img class="ac-tb" src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/ISO-badge.png" alt="" aria-hidden="true"><span class="ac-tt"><b>ISO 15189</b><span>Medical Laboratories Assessment</span></span></button>
+                <button type="button" class="ac-tab" role="tab" id="rhx-act3" aria-controls="rhx-acp3" aria-selected="false" tabindex="-1"><img class="ac-tb" src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/Gold-CAP-Accredited-Seal-Emblem.png" alt="" aria-hidden="true"><span class="ac-tt"><b>CAP</b><span>College of American Pathologists</span></span></button>
+                <button type="button" class="ac-tab" role="tab" id="rhx-act4" aria-controls="rhx-acp4" aria-selected="false" tabindex="-1"><img class="ac-tb" src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/Magnet-badge.png" alt="" aria-hidden="true"><span class="ac-tt"><b>MAGNET</b><span>Nursing Credentialing Preparation</span></span></button>
+            </div>
+            <div class="ac-panels" data-r="up" style="--d:.28s">
+                <div class="ac-p on" role="tabpanel" id="rhx-acp0" aria-labelledby="rhx-act0">
+                    <div class="ac-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/assessment.jpg" alt="Hospital corridor" style="object-position:center" loading="lazy"><span class="ac-bd"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/jci-badge.webp" alt="JCI badge" loading="lazy"></span></div>
+                    <div class="ac-b"><span class="ac-k">01 / 05 · Readiness program</span>
+                        <h3 class="h3">Joint Commission International (JCI) Accreditation</h3>
+                        <p>Readiness support for hospitals and healthcare organizations preparing for JCI accreditation, aligning clinical and management systems with international standards for quality and patient safety.</p><b class="ac-st">Readiness support includes</b>
+                        <ul>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Gap assessment against current JCI standards</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>International Patient Safety Goals implementation</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Policy, plan and document readiness review</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Mock tracers and staff survey preparation</li>
+                        </ul><a class="btn" href="#rhx-cta">Discuss JCI Readiness <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                </div>
+                <div class="ac-p" role="tabpanel" id="rhx-acp1" aria-labelledby="rhx-act1">
+                    <div class="ac-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/inspection.jpg" alt="Prepared operating room in a surgical center" style="object-position:center" loading="lazy"><span class="ac-bd"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/aaalog.png" alt="AAA badge" loading="lazy"></span></div>
+                    <div class="ac-b"><span class="ac-k">02 / 05 · Readiness program</span>
+                        <h3 class="h3">American Accreditation Association (AAA)</h3>
+                        <p>Preparation support for healthcare facilities pursuing accreditation through the American Accreditation Association, from understanding requirements to survey-ready processes.</p><b class="ac-st">Readiness support includes</b>
+                        <ul>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Requirements and eligibility review</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Gap analysis and corrective action planning</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Policies, credentialing files and records readiness</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Pre-survey walkthrough and team briefing</li>
+                        </ul><a class="btn" href="#rhx-cta">Discuss AAA Readiness <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                </div>
+                <div class="ac-p" role="tabpanel" id="rhx-acp2" aria-labelledby="rhx-act2">
+                    <div class="ac-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/report-assess.jpg" alt="Laboratory scientist at work" style="object-position:30% center" loading="lazy"><span class="ac-bd"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/ISO-badge.png" alt="ISO 15189 badge" loading="lazy"></span></div>
+                    <div class="ac-b"><span class="ac-k">03 / 05 · Readiness program</span>
+                        <h3 class="h3">ISO 15189: Medical Laboratories Assessment</h3>
+                        <p>Support for medical laboratories working toward ISO 15189, the international standard for quality and competence in medical laboratories.</p><b class="ac-st">Readiness support includes</b>
+                        <ul>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Quality management system gap assessment</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Method verification and validation documentation</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Internal audit and management review preparation</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Staff competence and training records</li>
+                        </ul><a class="btn" href="#rhx-cta">Discuss ISO 15189 Readiness <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                </div>
+                <div class="ac-p" role="tabpanel" id="rhx-acp3" aria-labelledby="rhx-act3">
+                    <div class="ac-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/lab-testing.jpg" alt="Laboratory testing workstation" style="object-position:85% center" loading="lazy"><span class="ac-bd"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/Gold-CAP-Accredited-Seal-Emblem.png" alt="CAP badge" loading="lazy"></span></div>
+                    <div class="ac-b"><span class="ac-k">04 / 05 · Readiness program</span>
+                        <h3 class="h3">College of American Pathologists (CAP)</h3>
+                        <p>Readiness support for laboratories preparing for CAP accreditation inspections, aligning day-to-day practice with CAP checklist requirements.</p><b class="ac-st">Readiness support includes</b>
+                        <ul>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Checklist-based readiness assessment</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Proficiency testing and quality control review</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Document control and record readiness</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Mock inspection and corrective action follow-up</li>
+                        </ul><a class="btn" href="#rhx-cta">Discuss CAP Readiness <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                </div>
+                <div class="ac-p" role="tabpanel" id="rhx-acp4" aria-labelledby="rhx-act4">
+                    <div class="ac-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/nurse-roam.jpg" alt="Nurse and physician reviewing a record together" style="object-position:center" loading="lazy"><span class="ac-bd"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/Magnet-badge.png" alt="MAGNET badge" loading="lazy"></span></div>
+                    <div class="ac-b"><span class="ac-k">05 / 05 · Readiness program</span>
+                        <h3 class="h3">MAGNET: Nursing Credentialing Preparation</h3>
+                        <p>Preparation support for organizations pursuing Magnet Recognition for nursing excellence, awarded by the American Nurses Credentialing Center (ANCC).</p><b class="ac-st">Readiness support includes</b>
+                        <ul>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Organizational readiness and gap assessment</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Nursing quality and outcome data structure</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Shared governance and professional practice model</li>
+                            <li><svg class="ico"><use href="#rx-check"/></svg>Evidence and documentation preparation</li>
+                        </ul><a class="btn" href="#rhx-cta">Discuss MAGNET Readiness <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+                </div>
+            </div>
+            <p class="ac-note">Radiant Healthcare Consultancy Group provides independent readiness and preparation support. Accreditation and recognition decisions are made solely by each accrediting organization.</p>
+        </div>
+    </section>
+
+    <!-- WHO WE WORK WITH -->
+    <section class="sec" id="rhx-serve">
+        <div class="wrap">
+            <div class="ww-hd">
+                <div><span class="eye" data-r="up">Who We Work With</span>
+                    <h2 class="h2" data-r="up" style="--d:.08s">Supporting Healthcare Organizations <em>Across the Industry</em></h2>
+                </div>
+                <p class="lead" data-r="up" style="--d:.16s">From established healthcare systems to emerging medical institutions, we support organizations seeking stronger governance, improved quality and internationally aligned healthcare practices.</p>
+            </div>
+            <div class="ex">
+                <a class="ex-p on" href="#" data-r="up"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/serve-hospitals.jpg" alt="Hospital corridor"><span class="ex-c"><span><span class="k">01</span><b>Hospitals &amp; Healthcare Systems</b></span><span class="go"><svg class="ico"><use href="#rx-arrow"/></svg></span></span>
+                </a>
+                <a class="ex-p" href="#" data-r="up" style="--d:.1s"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/serve-surgical-centers.jpg" alt="Operating room in a surgical center"><span class="ex-c"><span><span class="k">02</span><b>Clinics &amp; Surgical Centers</b></span>
+                    <span class="go"><svg class="ico"><use href="#rx-arrow"/></svg></span>
+                    </span>
+                </a>
+                <a class="ex-p" href="#" data-r="up" style="--d:.2s"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/serve-laboratories.jpg" alt="Laboratory scientist at work"><span class="ex-c"><span><span class="k">03</span><b>Medical Laboratories</b></span><span class="go"><svg class="ico"><use href="#rx-arrow"/></svg></span></span>
+                </a>
+                <a class="ex-p" href="#" data-r="up" style="--d:.3s"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/serve-investors.jpg" alt="Executives reviewing development plans"><span class="ex-c"><span><span class="k">04</span><b>Healthcare Investors &amp; Institutions</b></span>
+                    <span class="go"><svg class="ico"><use href="#rx-arrow"/></svg></span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY RADIANT -->
+    <section class="sec why on-dk">
+        <div class="wrap why-g">
+            <div class="why-im" data-r="maskup"><img data-px="0.07" src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/why-team-discussion.jpg" alt="Medical professionals discussing patient care"></div>
+            <div>
+                <span class="eye lt" data-r="up">Why Radiant Healthcare</span>
+                <h2 class="h2" data-r="up" style="--d:.08s">Experience That Translates Into <em>Measurable Healthcare Improvement</em></h2>
+                <p class="lead" data-r="up" style="--d:.16s">Our consulting approach combines healthcare leadership experience, clinical quality expertise and international healthcare standards to help organizations move beyond compliance toward sustainable performance.</p>
+                <div class="wf">
+                    <div class="wfi" data-r="up"><span class="wi"><svg class="ico"><use href="#rx-users"/></svg></span><b>Healthcare Leadership Experience</b></div>
+                    <div class="wfi" data-r="up" style="--d:.1s"><span class="wi"><svg class="ico"><use href="#rx-award"/></svg></span><b>Accreditation &amp; Quality Expertise</b></div>
+                    <div class="wfi" data-r="up" style="--d:.2s"><span class="wi"><svg class="ico"><use href="#rx-chart"/></svg></span><b>Evidence-Based Improvement</b></div>
+                    <div class="wfi" data-r="up" style="--d:.3s"><span class="wi"><svg class="ico"><use href="#rx-heart"/></svg></span><b>Sustainable Clinical Governance</b></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section class="sec" id="rhx-leader">
+        <div class="wrap ld">
+            <div>
+                <span class="eye" data-r="up">Meet Our Leadership</span>
+                <h2 class="h2" data-r="up" style="--d:.08s">Healthcare Leadership With a <em>Global Perspective</em></h2>
+                <div class="ld-name" data-r="left" style="--d:.16s"><b>Dr. Ashraf Khan, MD, MPH, MBA</b><em>Executive Leadership. Physician, Healthcare Epidemiologist</em></div>
+                <p class="big" data-r="up">Physician, healthcare epidemiologist and healthcare executive with over 25 years of experience in clinical quality, patient safety, infection prevention, preventive medicine and healthcare transformation.</p>
+                <p data-r="up" style="--d:.08s">As CEO of Radiant Healthcare Consultancy Group, Dr. Ashraf Khan focuses on helping healthcare organizations strengthen clinical governance, improve patient outcomes and develop sustainable high-reliability systems.</p>
+                <div class="creds" data-r="up" style="--d:.12s;margin:8px 0 30px"><span>MD</span><span>MPH</span><span>MBA</span></div>
+                <a class="btn" href="#rhx-cta" data-r="up">Learn More About Our Leadership <svg class="ico"><use href="#rx-arrow"/></svg></a>
+            </div>
+            <div class="ld-ph" data-r="zoom" id="rhx-ldph">
+                <div class="ld-fr"></div>
+                <div class="ld-im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/a4ac0c6fb8cc361e14aec0b8831329b6.png" alt="Dr. Ashraf Khan"></div>
+                <div class="ld-tag"><b>Dr. Ashraf Khan, MD, MPH, MBA</b>Founder &amp; CEO</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADVISORY FACULTY -->
+    <section class="sec fac" id="rhx-faculty">
+        <div class="wrap">
+            <div style="max-width:780px"><span class="eye" data-r="up">Advisory Faculty</span>
+                <h2 class="h2" data-r="up" style="--d:.08s">International Clinical &amp; Accreditation <em>Advisory Faculty</em></h2>
+                <p class="lead" data-r="up" style="--d:.16s">Our advisory faculty brings specialist expertise across clinical quality, accreditation and healthcare operations, organized by specialty.</p>
+            </div>
+            <div class="fac-g">
+                <div class="fbox" data-r="up">
+                    <h3 class="h3">By specialty</h3>
+                    <p class="sub">Hover a specialty to highlight it</p>
+                    <ul class="chips" data-chips>
+                        <li>Accreditation and clinical governance</li>
+                        <li>Infection prevention and epidemiology</li>
+                        <li>Nursing quality</li>
+                        <li>CSSD and operating-room management</li>
+                        <li>Medication management and antimicrobial stewardship</li>
+                        <li>Laboratory management, CAP and ISO 15189</li>
+                        <li>Supply chain</li>
+                        <li>Aesthetic medicine and plastic-surgery safety</li>
+                        <li>Medical tourism</li>
+                        <li>Healthcare leadership</li>
+                    </ul>
+                </div>
+                <div class="fbox" data-r="up" style="--d:.12s">
+                    <h3 class="h3">Faculty expertise</h3>
+                    <p class="sub">Specialist areas and the countries our faculty represent</p>
+                    <div class="flt" role="group" aria-label="Filter by country">
+                        <button type="button" class="fb on" data-c="all">All</button><button type="button" class="fb" data-c="USA">USA</button><button type="button" class="fb" data-c="Australia">Australia</button><button type="button" class="fb" data-c="Philippines">Philippines</button>
+                        <button type="button" class="fb" data-c="Saudi Arabia">Saudi Arabia</button><button type="button" class="fb" data-c="UAE">UAE</button>
+                    </div>
+                    <ul class="fx">
+                        <li data-c="USA"><span>Accreditation / Quality / Infection Prevention</span><i>USA</i></li>
+                        <li data-c="Australia"><span>CSSD / Operating Room Management</span><i>Australia</i></li>
+                        <li data-c="USA"><span>Supply Chain / Quality</span><i>USA</i></li>
+                        <li data-c="Philippines|USA"><span>Medication Management / Pharmacy</span><i>Philippines · USA</i></li>
+                        <li data-c="Saudi Arabia|USA"><span>Nursing / Clinical Operations</span><i>Saudi Arabia · USA</i></li>
+                        <li data-c="UAE|USA"><span>Laboratory Quality / ISO 15189</span><i>UAE · USA</i></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="sec" id="rhx-approach">
+        <div class="wrap">
+            <div class="ap-hd"><span class="eye" data-r="up">Our Approach</span>
+                <h2 class="h2" data-r="up" style="--d:.08s">Building Healthcare Systems That Deliver <em>Sustainable Results</em></h2>
+            </div>
+            <div class="ap" id="rhx-ap">
+                <div class="ap-line">
+                    <div class="ap-fill"></div>
+                </div>
+                <div class="ap-s">
+                    <div class="ap-dot">01</div>
+                    <h3 class="h3">Assess</h3>
+                    <p>Evaluate current clinical systems, operational processes and accreditation readiness.</p>
+                </div>
+                <div class="ap-s">
+                    <div class="ap-dot">02</div>
+                    <h3 class="h3">Strategize</h3>
+                    <p>Develop practical improvement plans aligned with organizational goals.</p>
+                </div>
+                <div class="ap-s">
+                    <div class="ap-dot">03</div>
+                    <h3 class="h3">Implement</h3>
+                    <p>Support clinical teams in implementing quality, governance and patient safety initiatives.</p>
+                </div>
+                <div class="ap-s">
+                    <div class="ap-dot">04</div>
+                    <h3 class="h3">Measure</h3>
+                    <p>Monitor performance through relevant indicators, audits and measurable outcomes.</p>
+                </div>
+                <div class="ap-s">
+                    <div class="ap-dot">05</div>
+                    <h3 class="h3">Sustain</h3>
+                    <p>Strengthen organizational capabilities and embed continuous improvement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GLOBAL MARKETS -->
+    <section class="sec gm on-dk">
+        <div class="wrap">
+            <div class="gm-hd">
+                <div><span class="eye lt" data-r="up">International Reach</span>
+                    <h2 class="h2" data-r="up" style="--d:.08s">Supporting Healthcare Excellence <em>Across Global Markets</em></h2>
+                </div>
+            </div>
+            <div class="gm-g">
+                <div class="gmc" data-r="up"><span class="no">01</span><span class="pin"><svg class="ico"><use href="#rx-pin"/></svg></span>
+                    <h3 class="h3">United States</h3>
+                    <p>Supporting healthcare organizations with clinical quality, patient safety, operational performance and relevant accreditation readiness.</p>
+                </div>
+                <div class="gmc" data-r="up" style="--d:.12s"><span class="no">02</span><span class="pin"><svg class="ico"><use href="#rx-pin"/></svg></span>
+                    <h3 class="h3">GCC Countries</h3>
+                    <p>Helping healthcare institutions strengthen clinical governance, international accreditation readiness and healthcare development.</p>
+                </div>
+                <div class="gmc" data-r="up" style="--d:.24s"><span class="no">03</span><span class="pin"><svg class="ico"><use href="#rx-pin"/></svg></span>
+                    <h3 class="h3">Southeast Asia</h3>
+                    <p>Supporting healthcare capacity building, international standards and medical tourism readiness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOGS -->
+    <section class="sec" id="rhx-blogs">
+        <div class="wrap">
+            <div class="bl-hd">
+                <div style="max-width:760px"><span class="eye" data-r="up">Dr. Ashraf Khan – Blogs</span>
+                    <h2 class="h2" data-r="up" style="--d:.08s">Perspectives on Healthcare Quality, Safety &amp; <em>Transformation</em></h2>
+                    <p class="lead" data-r="up" style="--d:.16s">Articles by Dr. Ashraf Khan, MD, MPH, MBA, on accreditation, clinical quality, patient safety and international healthcare development.</p>
+                </div>
+                <a class="btn ol" href="#" data-r="up">View All Blogs <svg class="ico"><use href="#rx-arrow"/></svg></a></div>
+            <div class="bl-top">
+                <a class="feat" href="#" data-r="up">
+                    <span class="im"><span class="badge">Featured</span><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/longevity.jpg" alt="Longevity and wellness: global insurance coverage"></span>
+                    <span class="tx"><span class="lc">Longevity &amp; Wellness</span><span class="mt">October 14, 2026 · 4 min read</span>
+                    <h3 class="h3">Longevity Medicine and Wellness: Are Global Insurers Considering Coverage?</h3>
+                    <p>Insurers are already participating in selected areas, but comprehensive coverage for longevity medicine remains an emerging proposition. The key question is which interventions can demonstrate meaningful clinical benefit and justify
+                        their cost.
+                    </p><span class="lnk">Read Article <svg class="ico"><use href="#rx-arrow"/></svg></span></span>
+                </a>
+                <div class="bl-list" data-r="up" style="--d:.1s">
+                    <h3 class="bl-t">Latest articles</h3>
+                    <a class="br" href="#"><span class="im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/eras.jpg" alt="Surgical team in an operating room" loading="lazy"></span><span class="tx"><span class="lc">Clinical Quality</span><h3 class="h3">Healthcare Epidemiology &amp; Clinical Quality: ERAS – Enhanced Recovery After Surgery</h3><span class="mt">October 8, 2026 · 2 min read</span></span></a>
+                    <a class="br" href="#"><span class="im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/accreditation.jpg" alt="Accreditation role in medical tourism" loading="lazy"></span><span class="tx"><span class="lc">Accreditation</span><h3 class="h3">Accreditation: A Strategic Priority for Healthcare Organizations Pursuing International Patients</h3><span class="mt">August 27, 2026 · 3 min read</span></span></a>
+                    <a class="br" href="#"><span class="im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/capacity-building.jpg" alt="Clinical staff in a hospital corridor" loading="lazy"></span><span class="tx"><span class="lc">Capacity Building</span><h3 class="h3">International Healthcare Capacity Building &amp; Medical Tourism Readiness Program</h3><span class="mt">August 27, 2026 · 1 min read</span></span></a>
+                </div>
+            </div>
+            <h3 class="bl-t bl-t2" data-r="up">More from the blog</h3>
+            <div class="bl-grid">
+                <a class="bc" href="#" data-r="up" style="--d:0.00s"><span class="im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/medical-tourism-success.jpg" alt="Success of medical tourism in South and West Asia" loading="lazy"></span><span class="tx"><span class="lc">Medical Tourism</span><span class="mt">July 7, 2026 · 3 min read</span><h3 class="h3">Medical Tourism – Success in Clinical Quality, Patient Safety &amp; International Standards</h3><span class="lnk">Read Article <svg class="ico"><use href="#rx-arrow"/></svg></span></span></a>
+                <a class="bc" href="#" data-r="up" style="--d:0.08s"><span class="im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/quality-culture.jpg" alt="Embedding a global quality culture" loading="lazy"></span><span class="tx"><span class="lc">Quality Culture</span><span class="mt">October 19, 2025 · 3 min read</span><h3 class="h3">Embedding a Global Quality Culture: The Pathway to Patient-Centered Excellence</h3><span class="lnk">Read Article <svg class="ico"><use href="#rx-arrow"/></svg></span></span></a>
+                <a class="bc" href="#" data-r="up" style="--d:0.16s"><span class="im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/international-hospital.jpg" alt="Hospital emergency department" loading="lazy"></span><span class="tx"><span class="lc">International Hospitals</span><span class="mt">September 7, 2025 · 1 min read</span><h3 class="h3">Defining the International Hospital in Emerging Markets: Global Standards, Local Realities</h3><span class="lnk">Read Article <svg class="ico"><use href="#rx-arrow"/></svg></span></span></a>
+                <a class="bc" href="#" data-r="up" style="--d:0.24s"><span class="im"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/value-based-care.jpg" alt="Stethoscope and coins representing value-based care" loading="lazy"></span><span class="tx"><span class="lc">Value-Based Care</span><span class="mt">April 15, 2024 · 4 min read</span><h3 class="h3">Clinical Care Coordination by Value-Based and Patient Centered Care Models</h3><span class="lnk">Read Article <svg class="ico"><use href="#rx-arrow"/></svg></span></span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA + FORM -->
+    <section class="sec cta on-dk" id="rhx-cta">
+        <div class="wrap cta-g">
+            <div>
+                <span class="eye lt" data-r="up">Schedule a Consultation</span>
+                <h2 class="h2" data-r="up" style="--d:.08s">Ready to Advance the <em>Quality</em> of Your Healthcare Organization?</h2>
+                <p class="lead" data-r="up" style="--d:.16s">Connect with Radiant Healthcare Consultancy Group to discuss your accreditation readiness, clinical quality, patient safety and healthcare transformation goals.</p>
+                <div class="hbtns" data-r="up" style="--d:.24s"><a class="btn" href="#rhx-form">Schedule a Consultation <svg class="ico"><use href="#rx-arrow"/></svg></a><a class="btn gh" href="#rhx-contact">Contact Our Team</a></div>
+            </div>
+            <form class="cf" id="rhx-form" action="#" data-r="right" style="--d:.15s">
+                <h3 class="h3">Request a consultation</h3>
+                <p class="sub">Tell us about your organization and goals. Our team will follow up to arrange a time.</p>
+                <div class="cf-g">
+                    <label class="ff"><input type="text" name="name" placeholder=" " autocomplete="name" required><span class="fl">Full name <i>*</i></span></label>
+                    <label class="ff"><input type="text" name="organization" placeholder=" " autocomplete="organization" required><span class="fl">Organization <i>*</i></span></label>
+                    <label class="ff"><input type="email" name="email" placeholder=" " autocomplete="email" required><span class="fl">Work email <i>*</i></span></label>
+                    <label class="ff"><input type="tel" name="phone" placeholder=" " autocomplete="tel"><span class="fl">Phone</span></label>
+                    <label class="ff w sel"><select name="interest"><option value="" selected disabled>Select a service area</option><option>JCI Accreditation &amp; Readiness</option><option>Clinical Quality Improvement</option><option>Healthcare Epidemiology &amp; Infection Prevention</option><option>Patient Safety &amp; Clinical Governance</option><option>Hospital Commissioning &amp; Operations</option><option>Medical Tourism &amp; International Healthcare</option><option>Healthcare Capacity Building</option><option>Aesthetic Medicine &amp; Plastic Surgery</option><option>Webinars &amp; Seminars</option><option>Corporate Occupational Health</option><option>Other</option></select><span class="fl">Area of interest</span></label>
+                    <label class="ff w"><textarea name="message" rows="4" placeholder=" "></textarea><span class="fl">How can we help?</span></label>
+                </div>
+                <button type="submit" class="cf-btn">Schedule a Consultation <svg class="ico"><use href="#rx-arrow"/></svg></button>
+                <p class="cf-note">Your details are used only to respond to your enquiry.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="ft" id="rhx-contact">
+        <div class="wrap">
+            <div class="ft-g">
+                <div><span class="ft-logo"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/Radiant-Healthcare-Logo.png" alt="Radiant Healthcare Consultancy Group"></span>
+                    <p>Radiant Healthcare Consultancy Group supports healthcare organizations in strengthening clinical quality, patient safety, accreditation readiness and sustainable healthcare performance.</p>
+                </div>
+                <div><b class="t">Quick Links</b><a href="#">Home</a><a href="#rhx-about">About Us</a><a href="#rhx-serve">Industries</a><a href="#rhx-blogs">Blogs</a></div>
+                <div><b class="t">Services</b><a href="#rhx-services" data-sv="0">JCI Accreditation</a><a href="#rhx-services" data-sv="1">Clinical Quality</a><a href="#rhx-services" data-sv="2">Infection Prevention</a><a href="#rhx-services" data-sv="3">Patient Safety</a></div>
+                <div><b class="t">Contact</b>Florida, United States<br>[PHONE NUMBER]<br>[EMAIL ADDRESS]<br>LinkedIn · X · Facebook [LINKS]</div>
+            </div>
+            <div class="ft-b"><span>© [YEAR] Radiant Healthcare Consultancy Group. All rights reserved.</span>
+                <button type="button" class="top" aria-label="Back to top"><svg class="rg" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/></svg><svg class="ico"><use href="#rx-up"/></svg></button></div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        var R = document.getElementById('rhx');
+        if (!R || R.dataset.ready) return;
+        R.dataset.ready = '1';
+        R.classList.add('js');
+        var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function $(s, c) {
+            return (c || R).querySelector(s)
+        }
+
+        function $$(s, c) {
+            return Array.prototype.slice.call((c || R).querySelectorAll(s))
+        }
+        var HD = $('#rhx-hd');
+
+        /* smooth anchors with sticky-header offset */
+        function goTo(el) {
+            var y = el.getBoundingClientRect().top + window.pageYOffset - (HD ? HD.offsetHeight : 0) + 1;
+            window.scrollTo({
+                top: y,
+                behavior: RM ? 'auto' : 'smooth'
+            })
+        }
+        $$('a[href^="#"]').forEach(function(a) {
+            a.addEventListener('click', function(e) {
+                var h = a.getAttribute('href');
+                if (a.dataset.sv) setSv(+a.dataset.sv);
+                if (a.dataset.acr) setAcr(+a.dataset.acr);
+                if (h === '#') {
+                    if (a.closest('.nav') || a.closest('.ft')) {
+                        e.preventDefault();
+                        goTo(R)
+                    } else e.preventDefault();
+                    closeNav();
+                    return
+                }
+                var t = R.querySelector(h);
+                if (t) {
+                    e.preventDefault();
+                    closeNav();
+                    goTo(t)
+                }
+            })
+        });
+
+        /* mobile nav */
+        var BG = $('.burger'),
+            DD = $('.dd');
+
+        function closeNav() {
+            HD.classList.remove('open');
+            BG.setAttribute('aria-expanded', 'false')
+        }
+        BG.addEventListener('click', function() {
+            var o = HD.classList.toggle('open');
+            BG.setAttribute('aria-expanded', o ? 'true' : 'false')
+        });
+        $('.ddb').addEventListener('click', function() {
+            var o = DD.classList.toggle('op');
+            this.setAttribute('aria-expanded', o ? 'true' : 'false')
+        });
+
+        /* reveal on scroll */
+        var counted = [];
+
+        function count(el) {
+            if (el._c) return;
+            el._c = 1;
+            var n = +el.dataset.count,
+                t0 = null;
+            if (RM) {
+                el.textContent = n;
+                return
+            }
+
+            function f(t) {
+                if (!t0) t0 = t;
+                var p = Math.min((t - t0) / 1400, 1);
+                el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
+                if (p < 1) requestAnimationFrame(f)
+            }
+            el.textContent = '0';
+            requestAnimationFrame(f)
+        }
+
+        function show(el) {
+            el.classList.add('in');
+            var dl = parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0;
+            setTimeout(function() {
+                el.removeAttribute('data-r')
+            }, 1300 + dl * 1000);
+            $$('[data-count]', el).forEach(count)
+        }
+        var rv = $$('[data-r],[data-chips]');
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function(es) {
+                es.forEach(function(e) {
+                    if (e.isIntersecting) {
+                        (e.target._rx || [e.target]).forEach(show);
+                        io.unobserve(e.target)
+                    }
+                })
+            }, {
+                threshold: .14,
+                rootMargin: '0px 0px -6% 0px'
+            });
+            rv.forEach(function(el) {
+                var t = /^mask/.test(el.dataset.r || '') ? el.parentNode : el;
+                t._rx = t._rx || [];
+                t._rx.push(el);
+                io.observe(t)
+            })
+        } else rv.forEach(show);
+        $$('[data-chips] li').forEach(function(li, i) {
+            li.style.transitionDelay = (i * 0.05) + 's';
+            li.addEventListener('transitionend', function() {
+                li.style.transitionDelay = '0s'
+            }, {
+                once: true
+            })
+        });
+
+        /* split words for scroll-fill */
+        var WD = $('[data-words]'),
+            WS = [];
+        if (WD) {
+            WD.innerHTML = WD.textContent.trim().split(/\s+/).map(function(w) {
+                return '<span class="w">' + w + '</span>'
+            }).join(' ');
+            WS = $$('.w', WD)
+        }
+
+        /* hero slider */
+        var H = $('#rhx-hero'),
+            SL = $$('.slide', H),
+            IM = $$('.h-frame img', H),
+            TB = $$('.h-tab', H),
+            CN = $('.cnt b', H),
+            cur = 0,
+            tm = null,
+            DUR = 7000,
+            paused = false,
+            visible = true;
+        H.style.setProperty('--dur', DUR + 'ms');
+
+        function go(i) {
+            i = (i + SL.length) % SL.length;
+            if (i === cur) {
+                restart();
+                return
+            }
+            SL[cur].classList.remove('on');
+            SL[cur].setAttribute('aria-hidden', 'true');
+            IM[cur].classList.remove('on');
+            TB[cur].classList.remove('on');
+            TB[cur].setAttribute('aria-selected', 'false');
+            cur = i;
+            SL[i].classList.add('on');
+            SL[i].removeAttribute('aria-hidden');
+            IM[i].classList.add('on');
+            TB[i].classList.add('on');
+            TB[i].setAttribute('aria-selected', 'true');
+            CN.textContent = '0' + (i + 1);
+            restart()
+        }
+
+        function restart() {
+            clearTimeout(tm);
+            var b = TB[cur].querySelector('i');
+            b.style.animation = 'none';
+            void b.offsetWidth;
+            b.style.animation = '';
+            sched()
+        }
+        var left = DUR,
+            st = 0;
+
+        function sched() {
+            clearTimeout(tm);
+            left = DUR;
+            st = Date.now();
+            if (!paused && visible && !RM) tm = setTimeout(function() {
+                go(cur + 1)
+            }, left)
+        }
+
+        function pause() {
+            if (paused) return;
+            paused = true;
+            H.classList.add('paused');
+            clearTimeout(tm);
+            left -= Date.now() - st
+        }
+
+        function resume() {
+            if (!paused) return;
+            paused = false;
+            H.classList.remove('paused');
+            st = Date.now();
+            if (visible && !RM) tm = setTimeout(function() {
+                go(cur + 1)
+            }, Math.max(left, 400))
+        }
+        TB.forEach(function(b, i) {
+            b.addEventListener('click', function() {
+                go(i)
+            })
+        });
+        $$('.ar[data-dir]', H).forEach(function(b) {
+            b.addEventListener('click', function() {
+                go(cur + (+b.dataset.dir))
+            })
+        });
+        H.addEventListener('mouseenter', pause);
+        H.addEventListener('mouseleave', resume);
+        H.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') go(cur + 1);
+            if (e.key === 'ArrowLeft') go(cur - 1)
+        });
+        var sx = null,
+            sy = 0;
+        H.addEventListener('touchstart', function(e) {
+            sx = e.touches[0].clientX;
+            sy = e.touches[0].clientY
+        }, {
+            passive: true
+        });
+        H.addEventListener('touchend', function(e) {
+            if (sx === null) return;
+            var dx = e.changedTouches[0].clientX - sx,
+                dy = e.changedTouches[0].clientY - sy;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+            sx = null
+        }, {
+            passive: true
+        });
+        if (RM) H.classList.add('paused');
+        if ('IntersectionObserver' in window) new IntersectionObserver(function(es) {
+            visible = es[0].isIntersecting;
+            if (visible && !paused) sched();
+            else clearTimeout(tm)
+        }, {
+            threshold: .2
+        }).observe(H);
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) clearTimeout(tm);
+            else if (!paused) sched()
+        });
+        sched();
+
+        /* services explorer */
+        var ST = $$('.sv-tab'),
+            SP = $$('.sv-p'),
+            IND = $('.sv-ind'),
+            sv = 0,
+            hovT;
+
+        function ind() {
+            var t = ST[sv];
+            if (IND && t) {
+                IND.style.height = t.offsetHeight + 'px';
+                IND.style.transform = 'translateY(' + t.offsetTop + 'px)'
+            }
+        }
+
+        function setSv(i) {
+            ST[sv].classList.remove('on');
+            ST[sv].setAttribute('aria-selected', 'false');
+            SP[sv].classList.remove('on');
+            sv = i;
+            ST[i].classList.add('on');
+            ST[i].setAttribute('aria-selected', 'true');
+            SP[i].classList.add('on');
+            ind();
+            var tb = ST[i].parentNode;
+            if (tb.scrollWidth > tb.clientWidth) tb.scrollTo({
+                left: ST[i].offsetLeft - 20,
+                behavior: RM ? 'auto' : 'smooth'
+            })
+        }
+        ST.forEach(function(b, i) {
+            b.addEventListener('click', function() {
+                setSv(i)
+            });
+            b.addEventListener('mouseenter', function() {
+                if (window.innerWidth > 960) {
+                    clearTimeout(hovT);
+                    hovT = setTimeout(function() {
+                        setSv(i)
+                    }, 140)
+                }
+            });
+            b.addEventListener('mouseleave', function() {
+                clearTimeout(hovT)
+            });
+            b.addEventListener('keydown', function(e) {
+                var k = e.key,
+                    n = null;
+                if (k === 'ArrowDown' || k === 'ArrowRight') n = (i + 1) % ST.length;
+                if (k === 'ArrowUp' || k === 'ArrowLeft') n = (i - 1 + ST.length) % ST.length;
+                if (n !== null) {
+                    e.preventDefault();
+                    setSv(n);
+                    ST[n].focus()
+                }
+            })
+        });
+        ind();
+        window.addEventListener('resize', ind);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(ind);
+
+        /* expanding panels */
+        var EX = $$('.ex-p');
+        EX.forEach(function(p) {
+            function a() {
+                EX.forEach(function(q) {
+                    q.classList.toggle('on', q === p)
+                })
+            }
+            p.addEventListener('mouseenter', function() {
+                if (window.innerWidth > 960) a()
+            });
+            p.addEventListener('focus', a);
+            p.addEventListener('click', function(e) {
+                if (!p.classList.contains('on')) {
+                    e.preventDefault();
+                    a()
+                } else if (p.getAttribute('href') === '#') e.preventDefault()
+            })
+        });
+
+        /* spotlight cards */
+        $$('.wfi').forEach(function(c) {
+            c.addEventListener('pointermove', function(e) {
+                var r = c.getBoundingClientRect();
+                c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                c.style.setProperty('--my', (e.clientY - r.top) + 'px')
+            })
+        });
+
+        /* leadership portrait tilt */
+        var LP = $('#rhx-ldph');
+        if (LP && !RM) {
+            var LF = $('.ld-fr', LP),
+                LI = $('.ld-im', LP);
+            LP.addEventListener('pointermove', function(e) {
+                if (e.pointerType !== 'mouse') return;
+                var r = LP.getBoundingClientRect(),
+                    x = (e.clientX - r.left) / r.width - .5,
+                    y = (e.clientY - r.top) / r.height - .5;
+                LI.style.transform = 'translate(' + (x * -10) + 'px,' + (y * -10) + 'px)';
+                LF.style.transform = 'translate(' + (22 + x * 16) + 'px,' + (22 + y * 16) + 'px)'
+            });
+            LP.addEventListener('pointerleave', function() {
+                LI.style.transform = '';
+                LF.style.transform = ''
+            })
+        }
+
+        /* faculty filter */
+        var FB = $$('.fb'),
+            FL = $$('.fx li');
+        FB.forEach(function(b) {
+            b.addEventListener('click', function() {
+                FB.forEach(function(x) {
+                    x.classList.toggle('on', x === b)
+                });
+                var c = b.dataset.c;
+                FL.forEach(function(li) {
+                    li.classList.toggle('dim', c !== 'all' && li.dataset.c.split('|').indexOf(c) < 0)
+                })
+            })
+        });
+
+        /* blog cards: placeholder links */
+        $$('.bc,.br,.feat').forEach(function(a) {
+            a.addEventListener('click', function(e) {
+                if (a.getAttribute('href') === '#') e.preventDefault()
+            })
+        });
+
+        /* accreditation tabs */
+        var AT = $$('.ac-tab'),
+            AP2 = $$('.ac-p'),
+            ac = 0;
+
+        function setAcr(i) {
+            if (!AT[i]) return;
+            AT[ac].classList.remove('on');
+            AT[ac].setAttribute('aria-selected', 'false');
+            AT[ac].tabIndex = -1;
+            AP2[ac].classList.remove('on');
+            ac = i;
+            AT[i].classList.add('on');
+            AT[i].setAttribute('aria-selected', 'true');
+            AT[i].tabIndex = 0;
+            AP2[i].classList.add('on');
+            var tl = AT[i].parentNode;
+            if (tl.scrollWidth > tl.clientWidth) tl.scrollTo({
+                left: AT[i].offsetLeft - 20,
+                behavior: RM ? 'auto' : 'smooth'
+            })
+        }
+        AT.forEach(function(b, i) {
+            b.addEventListener('click', function() {
+                setAcr(i)
+            });
+            b.addEventListener('keydown', function(e) {
+                var k = e.key,
+                    n = null;
+                if (k === 'ArrowRight') n = (i + 1) % AT.length;
+                if (k === 'ArrowLeft') n = (i - 1 + AT.length) % AT.length;
+                if (k === 'Home') n = 0;
+                if (k === 'End') n = AT.length - 1;
+                if (n !== null) {
+                    e.preventDefault();
+                    setAcr(n);
+                    AT[n].focus()
+                }
+            })
+        });
+
+        /* form: hook up to a real handler when building */
+        var F = $('#rhx-form');
+        F.addEventListener('submit', function(e) {
+            e.preventDefault()
+        });
+
+        /* back to top */
+        $('.top').addEventListener('click', function() {
+            goTo(R)
+        });
+
+        /* scroll-driven effects */
+        var AP = $('#rhx-ap'),
+            APS = $$('.ap-s'),
+            PX = $$('[data-px]'),
+            tick = false;
+
+        function onScroll() {
+            tick = false;
+            var vh = window.innerHeight,
+                y = window.pageYOffset,
+                top = R.getBoundingClientRect().top + y,
+                h = R.offsetHeight;
+            var sp = Math.min(Math.max((y - top) / (h - vh), 0), 1);
+            R.style.setProperty('--sp', sp.toFixed(4));
+            HD.classList.toggle('sc', y - top > 40);
+            if (AP) {
+                var r = AP.getBoundingClientRect(),
+                    p = Math.min(Math.max((vh * .78 - r.top) / (r.height * .9), 0), 1);
+                if (RM) p = r.top < vh ? 1 : 0;
+                AP.style.setProperty('--p', p.toFixed(3));
+                APS.forEach(function(s, i) {
+                    s.classList.toggle('on', p >= i / (APS.length - 1) - .02)
+                })
+            }
+            if (WS.length) {
+                var wr = WD.getBoundingClientRect(),
+                    wp = Math.min(Math.max((vh * .88 - wr.top) / (vh * .5), 0), 1);
+                if (RM) wp = 1;
+                var k = Math.round(wp * WS.length);
+                WS.forEach(function(w, i) {
+                    w.classList.toggle('on', i < k)
+                })
+            }
+            if (!RM && window.innerWidth > 960) PX.forEach(function(im) {
+                var b = im.parentNode.getBoundingClientRect();
+                if (b.bottom < 0 || b.top > vh) return;
+                var c = (b.top + b.height / 2 - vh / 2);
+                im.style.transform = 'translate3d(0,' + (c * -(+im.dataset.px)).toFixed(1) + 'px,0)'
+            });
+        }
+
+        function req() {
+            if (!tick) {
+                tick = true;
+                requestAnimationFrame(onScroll)
+            }
+        }
+        window.addEventListener('scroll', req, {
+            passive: true
+        });
+        window.addEventListener('resize', req);
+        onScroll();
+    })();
+</script>
+
+I've changed some images and updated in the code. save this, will use this for now

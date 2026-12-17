@@ -1,0 +1,109 @@
+#rhx-gh, #rhx-gh *, #rhx-gh *:before, #rhx-gh *:after{box-sizing: border-box}
+#rhx-gh{--nv: #142B4A; --dk: #0B1D33; --tl: #247C87; --td: #1B6169; --tlt: #6FC3CC; --gr: #F4F6F8; --tx: #374151; --ln: #E3E8ED; font-family: Manrope, Inter, "DM Sans", sans-serif; color: var(--tx); line-height: 1.65; font-size: 16px; background: #fff; max-width: 1600px; margin: 0 auto; overflow-x: clip; -webkit-font-smoothing: antialiased}
+#rhx-gh h1, #rhx-gh h2, #rhx-gh h3, #rhx-gh h4, #rhx-gh p, #rhx-gh ul, #rhx-gh li, #rhx-gh figure{margin: 0; padding: 0; font-family: inherit}
+#rhx-gh ul{list-style: none}
+#rhx-gh a, #rhx-gh a:hover, #rhx-gh a:focus, #rhx-gh a:visited{color: inherit; text-decoration: none}
+#rhx-gh img{display: block; max-width: 100%; border: 0; border-radius: 0; box-shadow: none}
+#rhx-gh button, #rhx-gh button:hover, #rhx-gh button:focus, #rhx-gh [type=button], #rhx-gh [type=submit]{background: none; border: 0; color: inherit; padding: 0; margin: 0; border-radius: 0; font: inherit; white-space: normal; text-transform: none; letter-spacing: inherit; cursor: pointer; line-height: inherit; box-shadow: none; text-align: inherit}
+#rhx-gh button:focus-visible, #rhx-gh a:focus-visible{outline: 2px solid var(--tl); outline-offset: 3px}
+#rhx-gh svg{display: block; flex: none}
+#rhx-gh .ico{width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round}
+#rhx-gh .wrap{max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px)}
+#rhx-gh .btn{position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px; background: var(--tl); color: #fff; font-weight: 700; font-size: 15px; line-height: 1.2; overflow: hidden; isolation: isolate; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s}
+#rhx-gh .btn:before{content: ""; position: absolute; inset: 0; background: var(--td); transform: scaleX(0); transform-origin: right; transition: transform .45s cubic-bezier(.7, 0, .2, 1); z-index: -1}
+#rhx-gh .btn:hover{color: #fff; transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(36, 124, 135, .6)}
+#rhx-gh .btn:hover:before{transform: scaleX(1); transform-origin: left}
+#rhx-gh .btn .ico{width: 18px; height: 18px; transition: transform .35s}
+#rhx-gh .btn:hover .ico{transform: translateX(4px)}
+#rhx-gh .hx{position: sticky; top: 0; z-index: 60; background: #fff; transition: box-shadow .3s}
+#rhx-gh .hx.sc{box-shadow: 0 10px 30px -18px rgba(11, 29, 51, .35)}
+#rhx-gh .util{background: var(--dk); color: #B9C6D3; font-size: 13px; overflow: hidden; max-height: 44px; transition: max-height .35s}
+#rhx-gh .hx.sc .util{max-height: 0}
+#rhx-gh .util .wrap{display: flex; justify-content: space-between; align-items: center; gap: 20px; height: 40px}
+#rhx-gh .util b{color: #fff; font-weight: 600}
+#rhx-gh .util a{color: var(--tlt); font-weight: 700}
+#rhx-gh .util a:hover{color: #fff}
+#rhx-gh .util .u-r{display: flex; gap: 22px; align-items: center}
+#rhx-gh .bar .wrap{display: flex; align-items: center; gap: 28px; height: 86px; transition: height .35s}
+#rhx-gh .hx.sc .bar .wrap{height: 70px}
+#rhx-gh .logo img{height: 64px; width: auto; transition: height .35s}
+#rhx-gh .hx.sc .logo img{height: 52px}
+#rhx-gh .nav{display: flex; align-items: center; gap: 4px; margin-left: auto}
+#rhx-gh .nav>a, #rhx-gh .nav .dd>button.ddb{position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 10px 13px; font-size: 15px; font-weight: 600; color: var(--nv); border-radius: 10px}
+#rhx-gh .nav>a:after, #rhx-gh .nav .dd>button.ddb:after{content: ""; position: absolute; left: 13px; right: 13px; bottom: 4px; height: 2px; background: var(--tl); transform: scaleX(0); transform-origin: left; transition: transform .35s}
+#rhx-gh .nav>a:hover, #rhx-gh .nav .dd>button.ddb:hover{color: var(--tl)}
+#rhx-gh .nav>a:hover:after, #rhx-gh .nav .dd:hover>button.ddb:after{transform: scaleX(1)}
+#rhx-gh .nav .ddb .ico{width: 14px; height: 14px; transition: transform .3s}
+#rhx-gh .dd{position: relative}
+#rhx-gh .dd:hover .ddb .ico, #rhx-gh .dd.op .ddb .ico{transform: rotate(180deg)}
+#rhx-gh .mm{position: absolute; top: 100%; left: 50%; width: 560px; padding: 12px; background: #fff; border-radius: 20px; box-shadow: 0 30px 60px -20px rgba(11, 29, 51, .3); border: 1px solid var(--ln); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; opacity: 0; visibility: hidden; transform: translate(-50%, 10px); transition: .3s}
+#rhx-gh .dd:hover .mm, #rhx-gh .dd:focus-within .mm{opacity: 1; visibility: visible; transform: translate(-50%, 0)}
+#rhx-gh .mm a{display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--nv); line-height: 1.35; transition: background .25s}
+#rhx-gh .mm a span.mi{width: 36px; height: 36px; border-radius: 10px; background: #EAF3F4; color: var(--tl); display: grid; place-items: center; flex: none; transition: .25s}
+#rhx-gh .mm a span.mi .ico{width: 18px; height: 18px}
+#rhx-gh .mm a:hover{background: var(--gr)}
+#rhx-gh .mm a:hover span.mi{background: var(--tl); color: #fff}
+#rhx-gh .nav>a.hcta{margin-left: 10px; padding: 13px 24px; color: #fff; border-radius: 999px; font-weight: 700}
+#rhx-gh .nav>a.hcta:after{display: none}
+#rhx-gh .nav>a.hcta:hover{color: #fff}
+#rhx-gh button.burger{display: none; width: 46px; height: 46px; border-radius: 12px; background: var(--gr); margin-left: auto; position: relative}
+#rhx-gh button.burger span{position: absolute; left: 13px; right: 13px; height: 2px; background: var(--nv); border-radius: 2px; transition: .3s}
+#rhx-gh button.burger span:nth-child(1){top: 16px}
+#rhx-gh button.burger span:nth-child(2){top: 22px}
+#rhx-gh button.burger span:nth-child(3){top: 28px}
+#rhx-gh .hx.open button.burger span:nth-child(1){top: 22px; transform: rotate(45deg)}
+#rhx-gh .hx.open button.burger span:nth-child(2){opacity: 0}
+#rhx-gh .hx.open button.burger span:nth-child(3){top: 22px; transform: rotate(-45deg)}
+#rhx-gh .prog{position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tl); transform-origin: left; transform: scaleX(var(--sp, 0))}
+@media (max-width:1100px){
+#rhx-gh .nav>a, #rhx-gh .nav .dd>button.ddb{padding: 10px 9px; font-size: 14px}
+#rhx-gh .nav>a.hcta{display: none}
+}
+@media (max-width:960px){
+#rhx-gh .util .u-r span{display: none}
+#rhx-gh button.burger{display: block}
+#rhx-gh .bar .wrap{height: 74px}
+#rhx-gh .logo img{height: 54px}
+#rhx-gh .nav{position: absolute; left: 0; right: 0; top: 100%; background: #fff; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 22px; box-shadow: 0 24px 40px -20px rgba(11, 29, 51, .35); border-top: 1px solid var(--ln); max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height .45s, opacity .3s, visibility 0s .45s; margin: 0}
+#rhx-gh .hx.open .nav{max-height: calc(100vh - 80px); overflow-y: auto; opacity: 1; visibility: visible; transition: max-height .45s, opacity .3s}
+#rhx-gh .nav>a, #rhx-gh .nav .dd>button.ddb{width: 100%; padding: 15px 4px; font-size: 16px; border-bottom: 1px solid var(--ln); border-radius: 0; justify-content: space-between}
+#rhx-gh .nav>a:after, #rhx-gh .nav .dd>button.ddb:after{display: none}
+#rhx-gh .mm{position: static; width: auto; transform: none; opacity: 1; visibility: visible; box-shadow: none; border: 0; grid-template-columns: 1fr; padding: 0; max-height: 0; overflow: hidden; transition: max-height .4s; border-radius: 0}
+#rhx-gh .dd:hover .mm, #rhx-gh .dd:focus-within .mm{transform: none}
+#rhx-gh .dd.op .mm{max-height: 520px; padding: 6px 0}
+#rhx-gh .dd:not(.op):hover .ddb .ico{transform: none}
+#rhx-gh .nav>a.hcta{display: inline-flex; justify-content: center; margin: 18px 0 0; border-bottom: 0; padding: 15px 24px}
+}
+@media (max-width:600px){
+#rhx-gh .util{display: none}
+}
+#rhx-gh .mm a.cur{background: var(--gr)}
+#rhx-gh .mm a.cur span.mi{background: var(--tl); color: #fff}
+
+/* global header: fixed + spacer so it stays on top wherever the shortcode is placed */
+#rhx-gh{background:transparent}
+#rhx-gh .hx{position:fixed;top:var(--wp-admin--admin-bar--height,0px);left:0;right:0;max-width:1600px;margin:0 auto;z-index:999}
+#rhx-gh .rhx-sp{height:126px}
+@media (max-width:960px){#rhx-gh .rhx-sp{height:114px}#rhx-gh .dd.op .mm{max-height:820px}}
+@media (max-width:600px){#rhx-gh .rhx-sp{height:74px}}
+
+/* email link in the top bar; current top-level page in the main menu */
+#rhx-gh .util .u-r span a{color:inherit;font-weight:inherit}
+#rhx-gh .util .u-r span a:hover{color:#fff}
+#rhx-gh .nav>a.cur{color:var(--tl)}
+#rhx-gh .nav>a.cur:after{transform:scaleX(1)}
+#rhx-gh .util a.u-li{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;color:#B9C6D3}
+#rhx-gh .util a.u-li:hover{color:#fff;background:#0A66C2}
+#rhx-gh .util a.u-li svg{width:14px;height:14px;fill:currentColor}
+
+/* measuring the full height without animation */
+#rhx-gh .hx.rhx-nt,#rhx-gh .hx.rhx-nt * { transition: none !important; }
+#rhx-gh .rhx-sp { overflow-anchor: none; }
+
+/* Industries dropdown (5 Dec 2026): overview link spans both columns; parent button marked on industry pages */
+#rhx-gh .mm a.mm-all{grid-column:1/-1;background:var(--gr)}
+#rhx-gh .mm a.mm-all .mm-go{width:16px;height:16px;margin-left:auto;color:var(--tl);transition:transform .25s}
+#rhx-gh .mm a.mm-all:hover .mm-go{transform:translateX(4px)}
+#rhx-gh .nav .dd>button.ddb.cur{color:var(--tl)}
+#rhx-gh .nav .dd>button.ddb.cur:after{transform:scaleX(1)}
+@media (max-width:960px){#rhx-gh .mm a.mm-all{background:none}}

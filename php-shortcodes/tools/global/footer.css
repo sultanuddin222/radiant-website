@@ -1,0 +1,62 @@
+#rhx-gf, #rhx-gf *, #rhx-gf *:before, #rhx-gf *:after{box-sizing: border-box}
+#rhx-gf{--nv: #142B4A; --dk: #0B1D33; --tl: #247C87; --td: #1B6169; --tlt: #6FC3CC; --gr: #F4F6F8; --tx: #374151; --ln: #E3E8ED; font-family: Manrope, Inter, "DM Sans", sans-serif; color: var(--tx); line-height: 1.65; font-size: 16px; background: #fff; max-width: 1600px; margin: 0 auto; overflow-x: clip; -webkit-font-smoothing: antialiased}
+#rhx-gf h1, #rhx-gf h2, #rhx-gf h3, #rhx-gf h4, #rhx-gf p, #rhx-gf ul, #rhx-gf li, #rhx-gf figure{margin: 0; padding: 0; font-family: inherit}
+#rhx-gf ul{list-style: none}
+#rhx-gf a, #rhx-gf a:hover, #rhx-gf a:focus, #rhx-gf a:visited{color: inherit; text-decoration: none}
+#rhx-gf img{display: block; max-width: 100%; border: 0; border-radius: 0; box-shadow: none}
+#rhx-gf button, #rhx-gf button:hover, #rhx-gf button:focus, #rhx-gf [type=button], #rhx-gf [type=submit]{background: none; border: 0; color: inherit; padding: 0; margin: 0; border-radius: 0; font: inherit; white-space: normal; text-transform: none; letter-spacing: inherit; cursor: pointer; line-height: inherit; box-shadow: none; text-align: inherit}
+#rhx-gf button:focus-visible, #rhx-gf a:focus-visible{outline: 2px solid var(--tl); outline-offset: 3px}
+#rhx-gf svg{display: block; flex: none}
+#rhx-gf .ico{width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round}
+#rhx-gf .wrap{max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px)}
+#rhx-gf .btn{position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 999px; background: var(--tl); color: #fff; font-weight: 700; font-size: 15px; line-height: 1.2; overflow: hidden; isolation: isolate; transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s}
+#rhx-gf .btn:before{content: ""; position: absolute; inset: 0; background: var(--td); transform: scaleX(0); transform-origin: right; transition: transform .45s cubic-bezier(.7, 0, .2, 1); z-index: -1}
+#rhx-gf .btn:hover{color: #fff; transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(36, 124, 135, .6)}
+#rhx-gf .btn:hover:before{transform: scaleX(1); transform-origin: left}
+#rhx-gf .btn .ico{width: 18px; height: 18px; transition: transform .35s}
+#rhx-gf .btn:hover .ico{transform: translateX(4px)}
+#rhx-gf .ft{background: var(--dk); color: #9FB0C1; padding: 72px 0 28px; font-size: 15px}
+#rhx-gf .ft-g{display: grid; grid-template-columns: 1.4fr .8fr 1fr 1.15fr 1.15fr; gap: 36px}
+#rhx-gf .ft-logo{display: inline-block; background: #fff; border-radius: 16px; padding: 10px 14px; margin-bottom: 18px}
+#rhx-gf .ft-logo img{height: 62px; width: auto}
+#rhx-gf .ft b.t{display: block; color: #fff; font-size: 15px; margin-bottom: 16px}
+#rhx-gf .ft-g a{display: block; padding: 4px 0; transition: color .25s, transform .25s}
+#rhx-gf .ft-g a:hover{color: var(--tlt); transform: translateX(4px)}
+#rhx-gf .ft-b{display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid rgba(255, 255, 255, .1); margin-top: 48px; padding-top: 24px; font-size: 13.5px}
+#rhx-gf button.top{position: relative; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255, 255, 255, .06); transition: background .3s}
+#rhx-gf button.top:hover, #rhx-gf button.top:focus{background: var(--tl); color: #fff}
+#rhx-gf button.top svg.rg{position: absolute; inset: 0; width: 52px; height: 52px; transform: rotate(-90deg)}
+#rhx-gf button.top svg.rg circle{fill: none; stroke: var(--tlt); stroke-width: 2; stroke-dasharray: 150.8; stroke-dashoffset: calc(150.8 - 150.8 * var(--sp, 0))}
+#rhx-gf button.top .ico{width: 20px; height: 20px}
+@media (max-width:960px){
+#rhx-gf .ft-g{grid-template-columns: 1fr 1fr}
+}
+@media (max-width:600px){
+#rhx-gf .ft-g{grid-template-columns: 1fr}
+#rhx-gf .ft-b{flex-direction: column-reverse; align-items: flex-start}
+}
+
+#rhx-gf{background:transparent}
+#rhx-gf .ft-sv a[aria-current=page]{color:var(--tlt)}
+
+/* email link in the contact column (inline, not a block link) */
+#rhx-gf .ft-g a.ft-em{display:inline;padding:0}
+#rhx-gf .ft-g a.ft-em:hover{transform:none}
+/* form status messages (used by the consultation form on every page) */
+.rhx .cf-st{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:#EAF3F4;color:#1B6169;font-size:14.5px;line-height:1.5;font-weight:600}
+.rhx .cf-st.ok{background:#E7F5EC;color:#1E6B3A}
+.rhx .cf-st.err{background:#FDECEC;color:#9B1C1C}
+.rhx form.sending [type=submit]{opacity:.7;cursor:progress}
+
+/* WhatsApp button + LinkedIn icon (the only social link) */
+#rhx-gf .ft-so{display:flex;align-items:center;gap:10px;margin-top:18px}
+#rhx-gf .ft-g .ft-so a{display:inline-flex;align-items:center;gap:8px;padding:0;transition:background .25s,color .25s,transform .25s}
+#rhx-gf .ft-g .ft-so a:hover{transform:translateY(-2px)}
+#rhx-gf .ft-so svg{width:18px;height:18px;fill:currentColor}
+#rhx-gf .ft-g .ft-so a.ft-wa{height:40px;padding:0 16px;border-radius:999px;background:#ffffff12;color:#fff;font-weight:700;font-size:14px}
+#rhx-gf .ft-g .ft-so a.ft-wa:hover{background:#25D366;color:#0B1D33}
+#rhx-gf .ft-g .ft-so a.ft-li{justify-content:center;width:40px;height:40px;border-radius:12px;background:#ffffff12;color:#fff}
+#rhx-gf .ft-g .ft-so a.ft-li:hover{background:#0A66C2;color:#fff}
+
+/* 5 columns: tighten on mid-size screens before the 2-column tablet layout */
+@media (max-width:1200px) and (min-width:961px){#rhx-gf .ft-g{grid-template-columns:repeat(3,1fr)}#rhx-gf .ft-g>div:first-child{grid-column:1/-1;max-width:560px}}

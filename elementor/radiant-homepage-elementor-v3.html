@@ -1,0 +1,324 @@
+<!-- Radiant Healthcare homepage: paste into one Elementor HTML widget -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+.rhc,.rhc *,.rhc *:before,.rhc *:after{box-sizing:content-box}
+.rhc .ph,.rhc .fi{box-sizing:border-box}
+.rhc h1,.rhc h2,.rhc h3,.rhc p,.rhc label,.rhc input,.rhc button{font-family:Manrope,Inter,sans-serif}
+.rhc a,.rhc a:hover,.rhc a:focus{text-decoration:none}
+.rhc img{max-width:none;border:0}
+.rhc input.fi{background:#fff;box-shadow:none;height:auto;line-height:1.4}
+.rhc button:hover,.rhc button:focus{background:#1B6169;color:#fff}
+.rhc a{color:inherit;text-decoration:none}
+.rhc{font-family:Manrope,Inter,sans-serif;color:#374151;line-height:1.65;max-width:1440px;margin:0 auto;background:#fff;overflow:clip}
+.rhc .sec{padding:96px clamp(20px,5vw,72px)}
+.rhc .in{max-width:1200px;margin:0 auto}
+.rhc .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #D5E4E8;color:#1B6169;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px;margin-bottom:18px}
+.rhc .pill:before{content:"";width:8px;height:8px;border-radius:50%;background:#247C87}
+.rhc .h2{margin:0 0 16px;font-size:clamp(28px,3.6vw,44px);line-height:1.12;font-weight:800;color:#142B4A;letter-spacing:-.02em}
+.rhc .acc{color:#247C87}
+.rhc .acc2{color:#6FC3CC}
+.rhc .h3{margin:0 0 8px;font-size:20px;line-height:1.3;font-weight:700;color:#142B4A}
+.rhc .lead{margin:0 0 28px;font-size:17px;max-width:620px}
+.rhc .btn{display:inline-flex;align-items:center;gap:10px;background:#247C87;color:#fff;font-weight:700;font-size:15px;padding:15px 28px;border-radius:999px;border:2px solid #247C87;transition:background .2s}
+.rhc .btn:hover{background:#1B6169;border-color:#1B6169}
+.rhc .btn2{display:inline-flex;align-items:center;gap:10px;color:#142B4A;font-weight:700;font-size:15px;padding:15px 28px;border-radius:999px;border:2px solid #142B4A;transition:background .2s,color .2s}
+.rhc .btn2:hover{background:#142B4A;color:#fff}
+.rhc .lnk{color:#247C87;font-weight:700;font-size:15px}
+.rhc .lnk:hover{text-decoration:underline}
+.rhc .ph{background:#DCE6EA;color:#3F4B5A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px;font-size:12px;line-height:1.4;box-sizing:border-box}
+.rhc .ic{width:52px;height:52px;border-radius:14px;background:#E3F0F1;display:flex;align-items:center;justify-content:center;flex:none}
+.rhc .ic svg{fill:none;stroke:#247C87;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rhc .card{background:#fff;border:1px solid #E2E7ED;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.rhc .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(11,29,51,.10)}
+.rhc .row{display:flex;gap:64px;align-items:center;flex-wrap:wrap}
+.rhc .grid{display:grid;gap:24px}
+.rhc .fl{position:absolute;background:#fff;border-radius:16px;box-shadow:0 14px 34px rgba(11,29,51,.18);padding:14px 18px;display:flex;gap:12px;align-items:center;font-size:13px;line-height:1.35;color:#4B5563;max-width:260px}
+.rhc .fl b{display:block;color:#142B4A;font-size:15px}
+.rhc .nav a{font-weight:600;font-size:15px;color:#142B4A}
+.rhc .nav a:hover{color:#247C87}
+.rhc .dd{position:relative}
+.rhc .dd .m{display:none;position:absolute;top:100%;left:-16px;background:#fff;box-shadow:0 16px 32px rgba(11,29,51,.14);padding:12px 8px;min-width:310px;border-radius:16px;z-index:20}
+.rhc .dd:hover .m,.rhc .dd:focus-within .m{display:block}
+.rhc .dd .m a{display:block;padding:9px 16px;font-weight:500}
+.rhc .dots{position:absolute;top:16px;right:16px;width:120px;height:90px;background-image:radial-gradient(rgba(255,255,255,.22) 1.6px,transparent 1.6px);background-size:16px 16px}
+.rhc .dk{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;display:flex;gap:16px}
+.rhc .dk .ic{background:rgba(111,195,204,.16)}
+.rhc .dk .ic svg{stroke:#6FC3CC}
+.rhc .fi{display:block;width:100%;box-sizing:border-box;border:1px solid #D5DCE4;border-radius:12px;padding:13px 16px;font:500 15px Manrope,sans-serif;color:#374151;margin:6px 0 16px}
+.rhc .iw{position:relative;aspect-ratio:16/9;background:#DCE6EA;overflow:hidden}
+.rhc .iw img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.rhc .card:hover .iw img{transform:scale(1.03)}
+.rhc .mt{display:block;font-size:13px;color:#4B5563;margin-bottom:6px}
+.rhc .ex{margin:0 0 14px;font-size:15px;flex:1}
+.rhc .li{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #E2E7ED}
+.rhc .li:last-child{border-bottom:0}
+.rhc .li b{display:block;color:#142B4A;font-size:15px;line-height:1.35;margin:2px 0 4px;transition:color .2s}
+.rhc .li:hover b{color:#247C87}
+.rhc .lt{flex:none;width:168px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#DCE6EA}
+.rhc .lt img{width:100%;height:100%;object-fit:cover;display:block}
+.rhc .lc{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1B6169}
+@media(max-width:480px){.rhc .lt{width:96px}}
+.rhc .phi{padding:0;overflow:hidden}
+.rhc .phi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* service icons sit over the card photo */
+.rhc .card .ic{position:relative;z-index:2}
+/* ---------- header ---------- */
+.rhc .hd{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #E2E7ED;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px clamp(20px,5vw,72px)}
+.rhc .hd-logo img{height:72px;width:auto;display:block}
+.rhc .nav{display:flex;gap:28px;align-items:center}
+.rhc .nt{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.rhc .burger{display:none}
+.rhc .nav a.nav-cta{display:none}
+.rhc .car{font-size:12px}
+@media (max-width:1100px){
+.rhc .nav{gap:20px}.rhc .nav a{font-size:14px}.rhc .hd .hd-cta{padding:12px 20px;font-size:14px}
+}
+@media (max-width:960px){
+.rhc .hd{padding:8px 20px;gap:12px}
+.rhc .hd-logo img{height:54px}
+.rhc .hd .hd-cta{display:none}
+.rhc .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;border-radius:12px;background:#EAF3F4;cursor:pointer;padding:0 12px;box-sizing:border-box;margin:0;line-height:1}
+.rhc .burger span{display:block;height:2px;width:22px;background:#142B4A;border-radius:2px;transition:transform .25s,opacity .2s}
+.rhc .nt:checked + .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.rhc .nt:checked + .burger span:nth-child(2){opacity:0}
+.rhc .nt:checked + .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.rhc .nt:focus-visible + .burger{outline:2px solid #247C87;outline-offset:2px}
+.rhc .nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 20px 22px;border-bottom:1px solid #E2E7ED;box-shadow:0 18px 30px rgba(11,29,51,.12);max-height:calc(100vh - 72px);overflow-y:auto}
+.rhc .nt:checked ~ .nav{display:flex}
+.rhc .nav a{display:block;padding:14px 4px;font-size:16px;border-bottom:1px solid #EEF1F4}
+.rhc .dd .m{display:block;position:static;box-shadow:none;min-width:0;padding:4px 0 8px 14px;border-radius:0;border-bottom:1px solid #EEF1F4}
+.rhc .dd .m a{padding:9px 4px;font-size:14px;color:#4B5563;border-bottom:0}
+.rhc .car{display:none}
+.rhc .nav a.nav-cta{display:flex;justify-content:center;margin-top:16px;color:#fff;border-bottom:2px solid #247C87}
+}
+/* ---------- consultation form ---------- */
+.rhc .cf{flex:1 1 420px;min-width:0;background:#fff;border-radius:24px;padding:clamp(24px,3.2vw,40px);box-shadow:0 24px 48px rgba(0,0,0,.22);box-sizing:border-box;margin:0}
+.rhc .cf *{box-sizing:border-box}
+.rhc .cf-t{margin:0 0 6px;font-size:24px;line-height:1.25;font-weight:800;color:#142B4A}
+.rhc .cf-sub{margin:0 0 22px;font-size:15px;color:#4B5563}
+.rhc .cf-g{display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+.rhc .cf-f{display:flex;flex-direction:column;gap:7px;margin:0;line-height:1.3;font-size:14px;font-weight:600;color:#142B4A;vertical-align:top;min-width:0}
+.rhc .cf-f i{font-style:normal;color:#247C87}
+.rhc .cf-w{grid-column:1/-1}
+.rhc .cf input,.rhc .cf select,.rhc .cf textarea{display:block;width:100%;min-height:50px;margin:0;padding:13px 16px;border:1px solid #D5DCE4;border-radius:12px;background-color:#F7F9FA;font:500 15px/1.4 Manrope,Inter,sans-serif;color:#142B4A;box-shadow:none;outline:none;transition:border-color .2s,box-shadow .2s,background-color .2s;-webkit-appearance:none;appearance:none}
+.rhc .cf textarea{min-height:112px;resize:vertical}
+.rhc .cf select{padding-right:44px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23247C87' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.rhc .cf select:invalid{color:#8A94A3}
+.rhc .cf option{color:#142B4A}
+.rhc .cf input::placeholder,.rhc .cf textarea::placeholder{color:#8A94A3;opacity:1}
+.rhc .cf input:hover,.rhc .cf select:hover,.rhc .cf textarea:hover{border-color:#A9C6CB}
+.rhc .cf input:focus,.rhc .cf select:focus,.rhc .cf textarea:focus{border-color:#247C87;background-color:#fff;box-shadow:0 0 0 4px rgba(36,124,135,.15)}
+.rhc .cf .cf-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:22px 0 0;padding:16px 24px;border:0;border-radius:999px;background:#247C87;color:#fff;font:700 16px/1.2 Manrope,Inter,sans-serif;cursor:pointer;white-space:normal;transition:background .2s,transform .2s}
+.rhc .cf .cf-btn:hover,.rhc .cf .cf-btn:focus{background:#1B6169;color:#fff;transform:translateY(-1px)}
+.rhc .cf .cf-btn:focus-visible{outline:3px solid rgba(36,124,135,.35);outline-offset:2px}
+.rhc .cf-note{margin:12px 0 0;font-size:13px;color:#6B7280;text-align:center}
+@media (max-width:560px){.rhc .cf-g{grid-template-columns:1fr}.rhc .cf-t{font-size:22px}}
+/* ---------- footer ---------- */
+.rhc .ft-grid{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:40px}
+.rhc .ft-grid > div{min-width:0;overflow-wrap:anywhere}
+.rhc .ft-brand p{max-width:420px}
+@media (max-width:960px){.rhc .ft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.rhc .ft-brand{grid-column:1/-1}}
+@media (max-width:600px){
+.rhc .ft{padding:56px 20px 24px !important;border-radius:24px 24px 0 0 !important}
+.rhc .ft-grid{grid-template-columns:1fr 1fr;gap:28px 20px}
+.rhc .ft-grid > div:last-child{grid-column:1/-1}
+}
+.rhc .ft .in:last-child{overflow-wrap:anywhere}
+
+/* ---------- leadership name & credentials ---------- */
+.rhc .ldr-n{margin:0 0 20px;padding:16px 0 16px 18px;border-left:3px solid #247C87}
+.rhc .ldr-n b{display:block;font-size:clamp(20px,2vw,24px);line-height:1.3;font-weight:800;color:#142B4A}
+.rhc .ldr-n b span{color:#247C87;font-weight:700}
+.rhc .ldr-n em{display:block;margin-top:4px;font-style:normal;font-size:15px;font-weight:600;color:#4B5563}
+/* ---------- JCI card extra readiness list ---------- */
+.rhc .acr{margin:0 0 18px;padding:14px 16px;background:#F4F6F8;border-radius:14px;font-size:14px;line-height:1.45}
+.rhc .acr b{display:block;margin-bottom:8px;color:#142B4A;font-size:13px;letter-spacing:.02em}
+.rhc .acr ul{margin:0;padding:0;list-style:none}
+.rhc .acr li{position:relative;margin:0 0 5px;padding-left:16px;color:#374151}
+.rhc .acr li:before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#247C87}
+/* ---------- advisory faculty ---------- */
+.rhc .fac{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px}
+.rhc .fac-l{background:#F4F6F8;border-radius:24px;padding:clamp(24px,3vw,36px)}
+.rhc .fac-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rhc .fac-list li{display:flex;gap:10px;align-items:flex-start;margin:0;background:#fff;border:1px solid #E2E7ED;border-radius:14px;padding:13px 14px;font-size:15px;font-weight:600;line-height:1.4;color:#142B4A}
+.rhc .fac-list svg{flex:none;margin-top:2px;width:20px;height:20px;padding:2px;border-radius:50%;background:#E3F0F1;fill:none;stroke:#247C87;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box}
+.rhc .fac-r{background:#142B4A;color:#D5DEE8;border-radius:24px;padding:clamp(24px,3vw,36px);position:relative;overflow:hidden}
+.rhc .fac-exp{margin:0;padding:0;list-style:none}
+.rhc .fac-exp li{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;font-weight:600;color:#fff;line-height:1.4}
+.rhc .fac-exp i{flex:none;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.04em;color:#9ADAE1;background:rgba(111,195,204,.14);border-radius:999px;padding:5px 11px;white-space:nowrap}
+@media (max-width:900px){.rhc .fac{grid-template-columns:1fr}}
+@media (max-width:560px){.rhc .fac-list{grid-template-columns:1fr}.rhc .fac-exp li{flex-direction:column;align-items:flex-start;gap:8px}}
+</style>
+<div class="rhc">
+
+<header class="hd">
+<a class="hd-logo" href="#"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/Radiant-Healthcare-Logo.png" alt="Radiant Healthcare Consultancy Group"></a>
+<input type="checkbox" id="rhc-nav" class="nt" aria-label="Open menu">
+<label for="rhc-nav" class="burger" title="Menu"><span></span><span></span><span></span></label>
+<nav class="nav">
+<a href="#">Home</a><a href="#who">About Us</a>
+<div class="dd"><a href="#services">Services <span class="car">▾</span></a>
+<div class="m"><a href="#services">JCI Accreditation &amp; Readiness</a><a href="#services">Clinical Quality Improvement</a><a href="#services">Epidemiology &amp; Infection Prevention</a><a href="#services">Patient Safety &amp; Clinical Governance</a><a href="#services">Hospital Commissioning &amp; Operations</a><a href="#services">Medical Tourism &amp; International Healthcare</a></div></div>
+<a href="#serve">Industries</a><a href="#services">Medical Tourism</a><a href="#insights">Blogs</a><a href="#contact">Contact</a>
+<a class="btn nav-cta" href="#cta">Schedule a Consultation</a></nav>
+<a class="btn hd-cta" href="#cta">Schedule a Consultation</a>
+</header>
+
+<section style="margin:16px clamp(12px,2vw,24px) 0;background:#EAF3F4;border-radius:32px">
+<div class="in row" style="padding:72px clamp(20px,4vw,56px);gap:48px">
+<div style="flex:1 1 440px">
+<span class="pill">International Healthcare Consulting</span>
+<h1 style="margin:0 0 20px;font-size:clamp(34px,4.6vw,56px);line-height:1.08;font-weight:800;color:#142B4A;letter-spacing:-.025em">Transforming Healthcare Through <span class="acc">Quality, Safety</span> &amp; Global Standards.</h1>
+<p class="lead">Empowering hospitals and healthcare organizations to achieve accreditation readiness, strengthen clinical governance, improve patient safety and deliver measurable clinical excellence.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:32px"><a class="btn" href="#cta">Schedule a Consultation →</a><a class="btn2" href="#services">Explore Our Services</a></div>
+<div style="display:flex;gap:22px;flex-wrap:wrap;font-weight:700;font-size:14px;color:#142B4A">
+<span>✓ Accreditation readiness</span><span>✓ Clinical governance</span><span>✓ Patient safety</span></div>
+</div>
+<div style="flex:1 1 440px;position:relative">
+<div class="ph phi" style="min-height:540px;background:#142B4A;color:#C5D0DC;border-radius:28px 140px 28px 28px;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/hero-boardroom.jpg" alt="Healthcare leaders in a boardroom presentation"></div>
+<div class="fl" style="left:-20px;bottom:36px"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span><b>Accreditation readiness</b>From gap assessment to implementation</span></div>
+<div class="fl" style="right:16px;top:28px"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></span><span><b>Global standards</b>Evidence-based frameworks</span></div>
+</div>
+</div></section>
+
+<section id="who" class="sec"><div class="in row">
+<div style="flex:1 1 440px;position:relative;min-height:520px">
+<div class="ph phi" style="position:absolute;left:0;top:0;width:68%;height:420px;border-radius:28px;background:#C9D8E0"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/about-clinical-team.jpg" alt="Clinical team reviewing information together"></div>
+<div class="ph phi" style="position:absolute;right:0;bottom:0;width:52%;height:300px;border-radius:28px;background:#E3E8EE;border:8px solid #fff"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/about-quality-review.jpg" alt="Team reviewing performance charts"></div>
+<div class="fl" style="left:12px;bottom:40px"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span><span><b>Strategy to delivery</b>Practical implementation</span></div>
+</div>
+<div style="flex:1 1 440px">
+<span class="pill">Who We Are</span><h2 class="h2">Advancing Healthcare Excellence Through <span class="acc">Strategic Consulting</span></h2>
+<p style="margin:0 0 14px">Radiant Healthcare Consultancy Group partners with hospitals, healthcare systems, clinics and laboratories to strengthen clinical quality, patient safety, infection prevention and operational performance.</p>
+<p style="margin:0 0 24px">Through evidence-based strategies, international standards and practical implementation, we help healthcare organizations build reliable systems that support sustainable improvements in patient care.</p>
+<div style="display:grid;gap:12px;margin-bottom:30px">
+<div style="display:flex;gap:14px;align-items:center;background:#F4F6F8;border-radius:16px;padding:14px 18px"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path></svg></span><b style="color:#142B4A">Clinical Excellence</b></div>
+<div style="display:flex;gap:14px;align-items:center;background:#F4F6F8;border-radius:16px;padding:14px 18px"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"></path></svg></span><b style="color:#142B4A">Patient Safety</b></div>
+<div style="display:flex;gap:14px;align-items:center;background:#F4F6F8;border-radius:16px;padding:14px 18px"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></span><b style="color:#142B4A">International Standards</b></div></div>
+<a class="btn" href="#">Learn More About Us →</a></div>
+</div></section>
+
+<section id="services" class="sec" style="background:#F4F6F8"><div class="in">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:44px">
+<div><span class="pill">Our Expertise</span><h2 class="h2" style="margin:0">Comprehensive Healthcare <span class="acc">Consulting Solutions</span></h2>
+<p class="lead" style="margin:16px 0 0">Helping healthcare organizations improve performance, strengthen governance and prepare for internationally recognized healthcare standards.</p></div>
+<a class="btn" href="#cta">Schedule a Consultation</a></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card"><div class="ph phi" style="height:200px;border-radius:0;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-accreditation.jpg" alt="Clinician completing an audit record"></div><div style="padding:0 26px 26px;display:flex;flex-direction:column;flex:1"><span class="ic" style="margin:-26px 0 16px;border:4px solid #fff;background:#E3F0F1;width:56px;height:56px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><h3 class="h3">JCI Accreditation &amp; Readiness</h3><p style="margin:0 0 16px;font-size:15px;flex:1">Preparing healthcare organizations for accreditation through gap assessments, readiness planning and quality improvement strategies.</p><div class="acr"><b>Additional Accreditation &amp; Credentials Readiness</b><ul><li>American Accreditation Association</li><li>ISO 15189: Medical Laboratories Assessment, CAP</li><li>MAGNET: Credentialing Preparedness</li></ul></div><a class="lnk" href="#">Explore Service →</a></div></div>
+<div class="card"><div class="ph phi" style="height:200px;border-radius:0;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-clinical-quality.jpg" alt="Medical team collaborating on healthcare data"></div><div style="padding:0 26px 26px;display:flex;flex-direction:column;flex:1"><span class="ic" style="margin:-26px 0 16px;border:4px solid #fff;width:56px;height:56px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span><h3 class="h3">Clinical Quality Improvement</h3><p style="margin:0 0 16px;font-size:15px;flex:1">Strengthening clinical performance through measurable KPIs, standardized care pathways and continuous improvement.</p><a class="lnk" href="#">Explore Service →</a></div></div>
+<div class="card"><div class="ph phi" style="height:200px;border-radius:0;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-infection-prevention.jpg" alt="Infection prevention specialists in protective equipment"></div><div style="padding:0 26px 26px;display:flex;flex-direction:column;flex:1"><span class="ic" style="margin:-26px 0 16px;border:4px solid #fff;width:56px;height:56px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"></path></svg></span><h3 class="h3">Healthcare Epidemiology &amp; Infection Prevention</h3><p style="margin:0 0 16px;font-size:15px;flex:1">Developing effective infection prevention programmes, surveillance systems and strategies to reduce healthcare-associated infections.</p><a class="lnk" href="#">Explore Service →</a></div></div>
+<div class="card"><div class="ph phi" style="height:200px;border-radius:0;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-patient-safety.jpg" alt="Nurse and physician reviewing a patient safety record"></div><div style="padding:0 26px 26px;display:flex;flex-direction:column;flex:1"><span class="ic" style="margin:-26px 0 16px;border:4px solid #fff;width:56px;height:56px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"></path></svg></span><h3 class="h3">Patient Safety &amp; Clinical Governance</h3><p style="margin:0 0 16px;font-size:15px;flex:1">Building reliable patient safety systems, strengthening accountability and improving clinical risk management.</p><a class="lnk" href="#">Explore Service →</a></div></div>
+<div class="card"><div class="ph phi" style="height:200px;border-radius:0;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-commissioning.jpg" alt="Project team reviewing hospital construction plans"></div><div style="padding:0 26px 26px;display:flex;flex-direction:column;flex:1"><span class="ic" style="margin:-26px 0 16px;border:4px solid #fff;width:56px;height:56px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2 8 2v16M9 21v-5h6v5M9 9h.01M15 9h.01M9 13h.01M15 13h.01"></path></svg></span><h3 class="h3">Hospital Commissioning &amp; Operations</h3><p style="margin:0 0 16px;font-size:15px;flex:1">Supporting healthcare organizations in operational readiness, hospital development and clinical process improvement.</p><a class="lnk" href="#">Explore Service →</a></div></div>
+<div class="card"><div class="ph phi" style="height:200px;border-radius:0;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/svc-medical-tourism.jpg" alt="Modern international hospital concourse"></div><div style="padding:0 26px 26px;display:flex;flex-direction:column;flex:1"><span class="ic" style="margin:-26px 0 16px;border:4px solid #fff;width:56px;height:56px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></span><h3 class="h3">Medical Tourism &amp; International Healthcare</h3><p style="margin:0 0 16px;font-size:15px;flex:1">Helping healthcare organizations strengthen international standards, develop institutional capabilities and prepare for international patients.</p><a class="lnk" href="#">Explore Service →</a></div></div>
+</div></div></section>
+
+<section id="serve" class="sec"><div class="in">
+<div style="text-align:center;max-width:720px;margin:0 auto 44px"><span class="pill">Who We Work With</span><h2 class="h2">Supporting Healthcare Organizations <span class="acc">Across the Industry</span></h2>
+<p style="margin:0">From established healthcare systems to emerging medical institutions, we support organizations seeking stronger governance, improved quality and internationally aligned healthcare practices.</p></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+<div style="position:relative;border-radius:24px;overflow:hidden;height:360px"><div class="ph phi" style="height:100%;background:#C9D8E0;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/serve-hospitals.jpg" alt="Hospital corridor"></div><div style="position:absolute;left:12px;right:12px;bottom:12px;background:#142B4A;color:#fff;border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px"><b>Hospitals &amp; Healthcare Systems</b><span aria-hidden="true">→</span></div></div>
+<div style="position:relative;border-radius:24px;overflow:hidden;height:360px"><div class="ph phi" style="height:100%;background:#DCE6EA;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/serve-surgical-centers.jpg" alt="Operating room in a surgical center"></div><div style="position:absolute;left:12px;right:12px;bottom:12px;background:#142B4A;color:#fff;border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px"><b>Clinics &amp; Surgical Centers</b><span aria-hidden="true">→</span></div></div>
+<div style="position:relative;border-radius:24px;overflow:hidden;height:360px"><div class="ph phi" style="height:100%;background:#C9D8E0;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/serve-laboratories.jpg" alt="Laboratory scientist at work"></div><div style="position:absolute;left:12px;right:12px;bottom:12px;background:#142B4A;color:#fff;border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px"><b>Medical Laboratories</b><span aria-hidden="true">→</span></div></div>
+<div style="position:relative;border-radius:24px;overflow:hidden;height:360px"><div class="ph phi" style="height:100%;background:#DCE6EA;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/serve-investors.jpg" alt="Executives reviewing development plans"></div><div style="position:absolute;left:12px;right:12px;bottom:12px;background:#142B4A;color:#fff;border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px"><b>Healthcare Investors &amp; Institutions</b><span aria-hidden="true">→</span></div></div>
+</div></div></section>
+
+<section style="margin:0 clamp(12px,2vw,24px);background:#142B4A;border-radius:32px;color:#D5DEE8"><div class="in row" style="padding:72px clamp(20px,4vw,56px)">
+<div class="ph phi" style="flex:1 1 400px;min-height:500px;background:#0B1D33;color:#B8C4D2;border-radius:28px;position:relative"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/why-team-discussion.jpg" alt="Medical professionals discussing patient care"></div>
+<div style="flex:1 1 480px">
+<span class="pill" style="background:transparent;border-color:rgba(255,255,255,.25);color:#9ADAE1">Why Radiant Healthcare</span><h2 class="h2" style="color:#fff">Experience That Translates Into <span class="acc2">Measurable Healthcare Improvement</span></h2>
+<p style="margin:0 0 28px">Our consulting approach combines healthcare leadership experience, clinical quality expertise and international healthcare standards to help organizations move beyond compliance toward sustainable performance.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<div class="dk"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2 8 2v16M9 21v-5h6v5"></path></svg></span><b style="color:#fff">Healthcare Leadership Experience</b></div>
+<div class="dk"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><b style="color:#fff">Accreditation &amp; Quality Expertise</b></div>
+<div class="dk"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span><b style="color:#fff">Evidence-Based Improvement</b></div>
+<div class="dk"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"></path></svg></span><b style="color:#fff">Sustainable Clinical Governance</b></div>
+</div></div></div></section>
+
+<section class="sec"><div class="in" style="background:#F4F6F8;border-radius:32px;padding:clamp(24px,4vw,56px)"><div class="row" style="gap:56px">
+<div style="flex:1 1 340px;min-height:480px;border-radius:24px;position:relative;overflow:hidden;background:#DCE6EA"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/a4ac0c6fb8cc361e14aec0b8831329b6.png" alt="Dr. Ashraf Khan" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%"><div class="fl" style="left:14px;right:14px;bottom:14px;max-width:none;justify-content:space-between"><span><b>Dr. Ashraf Khan, MD, MPH, MBA</b>Founder &amp; CEO</span></div></div>
+<div style="flex:1 1 440px">
+<span class="pill">Meet Our Leadership</span><h2 class="h2">Healthcare Leadership With a <span class="acc">Global Perspective</span></h2>
+<div class="ldr-n"><b>Dr. Ashraf Khan, <span>MD, MPH, MBA</span></b><em>Executive Leadership. Physician, Healthcare Epidemiologist</em></div>
+<p style="margin:0 0 14px;font-weight:600;color:#142B4A">Physician, healthcare epidemiologist and healthcare executive with over 25 years of experience in clinical quality, patient safety, infection prevention, preventive medicine and healthcare transformation.</p>
+<p style="margin:0 0 14px">As CEO of Radiant Healthcare Consultancy Group, Dr. Ashraf Khan focuses on helping healthcare organizations strengthen clinical governance, improve patient outcomes and develop sustainable high-reliability systems.</p>
+<div style="height:12px"></div>
+<a class="btn" href="#cta">Learn More About Our Leadership →</a></div>
+</div></div></section>
+
+<section id="faculty" class="sec" style="padding-top:8px"><div class="in">
+<div style="text-align:center;max-width:760px;margin:0 auto 40px"><span class="pill">Advisory Faculty</span><h2 class="h2">International Clinical &amp; Accreditation <span class="acc">Advisory Faculty</span></h2><p style="margin:0">Our advisory faculty brings specialist expertise across clinical quality, accreditation and healthcare operations, organized by specialty.</p></div>
+<div class="fac">
+<div class="fac-l"><h3 class="h3" style="margin-bottom:18px">By specialty</h3><ul class="fac-list"><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Accreditation and clinical governance</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Infection prevention and epidemiology</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Nursing quality</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>CSSD and operating-room management</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Medication management and antimicrobial stewardship</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Laboratory management, CAP and ISO 15189</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Supply chain</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Aesthetic medicine and plastic-surgery safety</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Medical tourism</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Healthcare leadership</span></li></ul></div>
+<div class="fac-r"><h3 class="h3" style="color:#fff;margin-bottom:6px">Faculty expertise</h3><p style="margin:0 0 18px;font-size:14px;color:#B8C4D2">Specialist areas and the countries our faculty represent</p><ul class="fac-exp"><li><span>Accreditation / Quality / Infection Prevention</span><i>USA</i></li><li><span>CSSD / Operating Room Management</span><i>Australia</i></li><li><span>Supply Chain / Quality</span><i>USA</i></li><li><span>Medication Management / Pharmacy</span><i>Philippines · USA</i></li><li><span>Nursing / Clinical Operations</span><i>Saudi Arabia · USA</i></li><li><span>Laboratory Quality / ISO 15189</span><i>UAE · USA</i></li></ul></div>
+</div></div></section>
+
+<section class="sec" style="padding-top:24px"><div class="in">
+<div style="text-align:center;max-width:720px;margin:0 auto 52px"><span class="pill">Our Approach</span><h2 class="h2">Building Healthcare Systems That Deliver <span class="acc">Sustainable Results</span></h2></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px">
+<div><div style="display:flex;align-items:center;margin-bottom:20px"><span style="width:84px;height:84px;border-radius:50%;background:#EAF3F4;border:2px solid #247C87;color:#142B4A;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none">01</span><span style="flex:1;border-top:2px dashed #A9C6CB"></span></div><h3 class="h3">Assess</h3><p style="margin:0;font-size:15px">Evaluate current clinical systems, operational processes and accreditation readiness.</p></div>
+<div><div style="display:flex;align-items:center;margin-bottom:20px"><span style="width:84px;height:84px;border-radius:50%;background:#EAF3F4;border:2px solid #247C87;color:#142B4A;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none">02</span><span style="flex:1;border-top:2px dashed #A9C6CB"></span></div><h3 class="h3">Strategize</h3><p style="margin:0;font-size:15px">Develop practical improvement plans aligned with organizational goals.</p></div>
+<div><div style="display:flex;align-items:center;margin-bottom:20px"><span style="width:84px;height:84px;border-radius:50%;background:#EAF3F4;border:2px solid #247C87;color:#142B4A;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none">03</span><span style="flex:1;border-top:2px dashed #A9C6CB"></span></div><h3 class="h3">Implement</h3><p style="margin:0;font-size:15px">Support clinical teams in implementing quality, governance and patient safety initiatives.</p></div>
+<div><div style="display:flex;align-items:center;margin-bottom:20px"><span style="width:84px;height:84px;border-radius:50%;background:#EAF3F4;border:2px solid #247C87;color:#142B4A;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none">04</span><span style="flex:1;border-top:2px dashed #A9C6CB"></span></div><h3 class="h3">Measure</h3><p style="margin:0;font-size:15px">Monitor performance through relevant indicators, audits and measurable outcomes.</p></div>
+<div><div style="display:flex;align-items:center;margin-bottom:20px"><span style="width:84px;height:84px;border-radius:50%;background:#247C87;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none">05</span></div><h3 class="h3">Sustain</h3><p style="margin:0;font-size:15px">Strengthen organizational capabilities and embed continuous improvement.</p></div>
+</div></div></section>
+
+<section class="sec" style="background:#F4F6F8"><div class="in">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:40px"><div><span class="pill">International Reach</span><h2 class="h2" style="margin:0">Supporting Healthcare Excellence <span class="acc">Across Global Markets</span></h2></div></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div style="position:relative;overflow:hidden;background:#0B1D33;color:#D5DEE8;padding:40px 32px;border-radius:24px"><div class="dots"></div><span class="ic" style="background:rgba(111,195,204,.16);margin-bottom:56px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="stroke:#6FC3CC"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></span><h3 class="h3" style="color:#fff;font-size:26px">United States</h3><p style="margin:0">Supporting healthcare organizations with clinical quality, patient safety, operational performance and relevant accreditation readiness.</p></div>
+<div style="position:relative;overflow:hidden;background:#142B4A;color:#D5DEE8;padding:40px 32px;border-radius:24px"><div class="dots"></div><span class="ic" style="background:rgba(111,195,204,.16);margin-bottom:56px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="stroke:#6FC3CC"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></span><h3 class="h3" style="color:#fff;font-size:26px">GCC Countries</h3><p style="margin:0">Helping healthcare institutions strengthen clinical governance, international accreditation readiness and healthcare development.</p></div>
+<div style="position:relative;overflow:hidden;background:#0B1D33;color:#D5DEE8;padding:40px 32px;border-radius:24px"><div class="dots"></div><span class="ic" style="background:rgba(111,195,204,.16);margin-bottom:56px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="stroke:#6FC3CC"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg></span><h3 class="h3" style="color:#fff;font-size:26px">Southeast Asia</h3><p style="margin:0">Supporting healthcare capacity building, international standards and medical tourism readiness.</p></div>
+</div></div></section>
+
+<section id="insights" class="sec"><div class="in">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:40px"><div style="max-width:720px"><span class="pill">Dr. Ashraf Khan – Blogs</span><h2 class="h2" style="margin:0">Perspectives on Healthcare Quality, Safety &amp; <span class="acc">Transformation</span></h2><p class="lead" style="margin:16px 0 0">Articles by Dr. Ashraf Khan, MD, MPH, MBA, on accreditation, clinical quality, patient safety and international healthcare development.</p></div><a class="btn2" href="#">View All Blogs</a></div>
+<div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:24px">
+<a class="card" href="#" style="flex:1.4 1 520px"><div class="iw"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/longevity.jpg" alt="Longevity and wellness: global insurance coverage"></div><div style="padding:28px 30px 30px;display:flex;flex-direction:column;flex:1"><span class="lc">Longevity &amp; Wellness</span><span class="mt" style="margin-top:4px">Featured · October 14, 2026 · 4 min read</span><h3 class="h3" style="font-size:clamp(22px,2.2vw,28px);line-height:1.22;margin-bottom:12px">Longevity Medicine and Wellness: Are Global Insurers Considering Coverage?</h3><p style="margin:0 0 18px;font-size:16px;flex:1">Insurers are already participating in selected areas, but comprehensive coverage for longevity medicine remains an emerging proposition. The key question is which interventions can demonstrate meaningful clinical benefit and justify their cost.</p><span class="lnk">Read Article →</span></div></a>
+<div style="flex:1 1 360px;background:#F4F6F8;border-radius:24px;padding:8px 24px;display:flex;flex-direction:column;justify-content:space-around">
+<a class="li" href="#"><span class="lt"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/eras.jpg" alt="Surgical team in an operating room"></span><span><span class="lc">Clinical Quality</span><b>Healthcare Epidemiology &amp; Clinical Quality: ERAS – Enhanced Recovery After Surgery</b><span class="mt">October 8, 2026 · 2 min read</span></span></a>
+<a class="li" href="#"><span class="lt"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/accreditation.jpg" alt="Accreditation role in medical tourism"></span><span><span class="lc">Accreditation</span><b>Accreditation: A Strategic Priority for Healthcare Organizations Pursuing International Patients</b><span class="mt">August 27, 2026 · 3 min read</span></span></a>
+<a class="li" href="#"><span class="lt"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/capacity-building.jpg" alt="Clinical staff in a hospital corridor"></span><span><span class="lc">Capacity Building</span><b>International Healthcare Capacity Building &amp; Medical Tourism Readiness Program</b><span class="mt">August 27, 2026 · 1 min read</span></span></a>
+<a class="li" href="#"><span class="lt"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/medical-tourism-success.jpg" alt="Success of medical tourism in South and West Asia"></span><span><span class="lc">Medical Tourism</span><b>Medical Tourism – Success in Clinical Quality, Patient Safety &amp; International Standards</b><span class="mt">July 7, 2026 · 3 min read</span></span></a>
+</div></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+
+<a class="card" href="#"><div class="iw"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/quality-culture.jpg" alt="Embedding a global quality culture"></div><div style="padding:22px;display:flex;flex-direction:column;flex:1"><span class="lc">Quality Culture</span><span class="mt" style="margin-top:4px">October 19, 2025 · 3 min read</span><h3 class="h3" style="font-size:18px">Embedding a Global Quality Culture: The Pathway to Patient-Centered Excellence</h3><p class="ex">Moving quality from a regulatory obligation to a shared pursuit of excellence, led by executives and supported by a Just Culture.</p><span class="lnk">Read Article →</span></div></a>
+<a class="card" href="#"><div class="iw"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/international-hospital.jpg" alt="Hospital emergency department"></div><div style="padding:22px;display:flex;flex-direction:column;flex:1"><span class="lc">International Hospitals</span><span class="mt" style="margin-top:4px">September 7, 2025 · 1 min read</span><h3 class="h3" style="font-size:18px">Defining the International Hospital in Emerging Markets: Global Standards, Local Realities</h3><p class="ex">Not foreign doctors or modern buildings alone, but embedded clinical governance, measurable outcomes and a balance with local affordability.</p><span class="lnk">Read Article →</span></div></a>
+<a class="card" href="#"><div class="iw"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/value-based-care.jpg" alt="Stethoscope and coins representing value-based care"></div><div style="padding:22px;display:flex;flex-direction:column;flex:1"><span class="lc">Value-Based Care</span><span class="mt" style="margin-top:4px">April 15, 2024 · 4 min read</span><h3 class="h3" style="font-size:18px">Clinical Care Coordination by Value-Based and Patient Centered Care Models</h3><p class="ex">How international hospitals can adapt CMS value-based and patient-centered care concepts to improve outcomes, safety and coordination.</p><span class="lnk">Read Article →</span></div></a>
+</div></div></section>
+
+<section id="cta" style="margin:0 clamp(12px,2vw,24px) 24px;background:#142B4A;border-radius:32px;position:relative;overflow:hidden"><div class="dots" style="width:200px;height:140px;top:24px;right:24px"></div>
+<div class="in row" style="padding:72px clamp(20px,4vw,56px);position:relative;gap:48px">
+<div style="flex:1 1 380px;min-width:0">
+<h2 class="h2" style="color:#fff;font-size:clamp(30px,3.8vw,46px)">Ready to Advance the <span class="acc2">Quality</span> of Your Healthcare Organization?</h2>
+<p style="margin:0 0 30px;color:#D5DEE8;font-size:17px">Connect with Radiant Healthcare Consultancy Group to discuss your accreditation readiness, clinical quality, patient safety and healthcare transformation goals.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#" style="background:#fff;color:#142B4A;border-color:#fff">Schedule a Consultation</a><a class="btn2" href="#contact" style="color:#fff;border-color:rgba(255,255,255,.5)">Contact Our Team</a></div></div>
+<form class="cf" action="#" onsubmit="return false">
+<h3 class="cf-t">Request a consultation</h3>
+<p class="cf-sub">Tell us about your organization and goals. Our team will follow up to arrange a time.</p>
+<div class="cf-g">
+<label class="cf-f"><span>Full name <i>*</i></span><input type="text" name="name" placeholder="Your full name" autocomplete="name" required></label>
+<label class="cf-f"><span>Organization <i>*</i></span><input type="text" name="organization" placeholder="Hospital or organization" autocomplete="organization" required></label>
+<label class="cf-f"><span>Work email <i>*</i></span><input type="email" name="email" placeholder="name@organization.com" autocomplete="email" required></label>
+<label class="cf-f"><span>Phone</span><input type="tel" name="phone" placeholder="+1 (000) 000-0000" autocomplete="tel"></label>
+<label class="cf-f cf-w"><span>Area of interest</span><select name="interest"><option value="" selected disabled>Select a service area</option><option>JCI Accreditation &amp; Readiness</option><option>Clinical Quality Improvement</option><option>Healthcare Epidemiology &amp; Infection Prevention</option><option>Patient Safety &amp; Clinical Governance</option><option>Hospital Commissioning &amp; Operations</option><option>Medical Tourism &amp; International Healthcare</option><option>Healthcare Capacity Building</option><option>Aesthetic Medicine &amp; Plastic Surgery</option><option>Webinars &amp; Seminars</option><option>Corporate Occupational Health</option><option>Other</option></select></label>
+<label class="cf-f cf-w"><span>How can we help?</span><textarea name="message" rows="4" placeholder="Briefly describe your goals, timeline or accreditation plans"></textarea></label>
+</div>
+<button type="submit" class="cf-btn">Schedule a Consultation <span aria-hidden="true">→</span></button>
+<p class="cf-note">Your details are used only to respond to your enquiry.</p>
+</form>
+</div></section>
+
+<footer id="contact" class="ft" style="background:#0B1D33;color:#B8C4D2;padding:72px clamp(20px,5vw,72px) 28px;font-size:15px;border-radius:32px 32px 0 0;margin-top:48px">
+<div class="in ft-grid">
+<div class="ft-brand"><div style="background:#fff;display:inline-block;padding:8px 14px;border-radius:12px;margin-bottom:18px"><img src="https://dev2.radconsultgrp.com/wp-content/uploads/2026/11/Radiant-Healthcare-Logo.png" alt="Radiant Healthcare Consultancy Group" style="height:56px;display:block"></div><p style="margin:0;max-width:420px">Radiant Healthcare Consultancy Group supports healthcare organizations in strengthening clinical quality, patient safety, accreditation readiness and sustainable healthcare performance.</p></div>
+<div><b style="color:#fff;display:block;margin-bottom:12px">Quick Links</b><a href="#" style="display:block;padding:3px 0">Home</a><a href="#who" style="display:block;padding:3px 0">About Us</a><a href="#serve" style="display:block;padding:3px 0">Industries</a><a href="#insights" style="display:block;padding:3px 0">Blogs</a></div>
+<div><b style="color:#fff;display:block;margin-bottom:12px">Services</b><a href="#services" style="display:block;padding:3px 0">JCI Accreditation</a><a href="#services" style="display:block;padding:3px 0">Clinical Quality</a><a href="#services" style="display:block;padding:3px 0">Infection Prevention</a><a href="#services" style="display:block;padding:3px 0">Patient Safety</a></div>
+<div><b style="color:#fff;display:block;margin-bottom:12px">Contact</b>Florida, United States<br>[PHONE NUMBER]<br>[EMAIL ADDRESS]<br>LinkedIn · X · Facebook [LINKS]</div>
+</div>
+<div class="in" style="border-top:1px solid #24394F;margin-top:48px;padding-top:22px;font-size:13px">© [YEAR] Radiant Healthcare Consultancy Group. All rights reserved.</div>
+</footer>
+</div>
+<script>(function(){var t=document.getElementById('rhc-nav');if(!t)return;document.querySelectorAll('.rhc .nav a').forEach(function(a){a.addEventListener('click',function(){t.checked=false;});});})();</script>

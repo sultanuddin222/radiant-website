@@ -1,0 +1,26 @@
+    /* client photos: always shown whole (contain); a blurred copy of the same photo fills the frame */
+    .rhx .ph-c {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        background: var(--nv)
+    }
+
+    .rhx .ph-c:before {
+        content: "";
+        position: absolute;
+        inset: -24px;
+        background: var(--bgi) center/cover no-repeat;
+        filter: blur(18px) saturate(1.1);
+        opacity: .55;
+        z-index: -1
+    }
+
+    .rhx .ph-c img {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        object-fit: contain !important;
+        object-position: center !important;
+        transform: none !important
+    }
